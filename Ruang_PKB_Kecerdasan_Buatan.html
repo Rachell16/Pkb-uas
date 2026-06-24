@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PKB · Ruang Belajar Kecerdasan Buatan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F6FB; --card:#FFFFFF; --ink:#16162E; --ink-soft:#54546F; --ink-faint:#8C8CA6;
+  --line:#E6E8F2; --line-soft:#F0F1F8;
+  --indigo:#5B4FE8; --indigo-deep:#3A2FB0; --indigo-tint:#EEECFD; --indigo-tint2:#F6F5FE;
+  --coral:#FF6B4A; --coral-tint:#FFEDE8;
+  --teal:#10B5A0; --teal-tint:#DFF6F2;
+  --amber:#F0A019; --amber-tint:#FDF1DB;
+  --rose:#E2467C; --rose-tint:#FCE7EF;
+  --shadow:0 1px 2px rgba(22,22,46,.04),0 8px 28px rgba(22,22,46,.06);
+  --shadow-lg:0 24px 60px rgba(58,47,176,.14);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.disp{font-family:'Sora',sans-serif;letter-spacing:-.02em;line-height:1.15}
+.mono{font-family:'JetBrains Mono',monospace}
+.app{display:flex;min-height:100vh}
+
+/* ===== SIDEBAR ===== */
+.sidebar{
+  width:268px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);
+  position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 18px;z-index:50;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 22px;}
+.brand-mark{width:42px;height:42px;flex-shrink:0}
+.brand-txt b{font-family:'Sora';font-weight:800;font-size:1.05rem;display:block;letter-spacing:-.03em}
+.brand-txt span{font-size:.72rem;color:var(--ink-faint);font-weight:500}
+.nav-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);padding:14px 10px 8px}
+.nav-item{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;
+  padding:11px 12px;border-radius:12px;cursor:pointer;color:var(--ink-soft);font-size:.92rem;
+  font-weight:600;font-family:inherit;transition:.18s;position:relative;
+}
+.nav-item:hover{background:var(--indigo-tint2);color:var(--ink)}
+.nav-item.active{background:var(--indigo);color:#fff;box-shadow:0 8px 20px rgba(91,79,232,.28)}
+.nav-item .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:currentColor;opacity:.5}
+.nav-item.active .dot{opacity:1;background:#fff}
+.nav-num{margin-left:auto;font-size:.7rem;font-weight:700;opacity:.55;font-family:'JetBrains Mono'}
+
+/* progress in sidebar */
+.side-prog{margin:18px 8px 6px;background:var(--indigo-tint2);border-radius:14px;padding:14px}
+.side-prog .pl{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--ink-faint);text-transform:uppercase}
+.side-prog .pv{font-family:'Sora';font-weight:800;font-size:1.5rem;margin-top:2px}
+.side-prog .bar{height:7px;background:#fff;border-radius:99px;overflow:hidden;margin-top:8px}
+.side-prog .fill{height:100%;background:linear-gradient(90deg,var(--indigo),var(--teal));width:0;transition:.5s;border-radius:99px}
+
+/* ===== MAIN ===== */
+.main{flex:1;min-width:0}
+.topbar{display:none}
+.page{display:none;animation:fade .4s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:920px;margin:0 auto;padding:44px 40px 90px}
+
+/* eyebrow + heading */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);background:var(--indigo-tint);padding:6px 12px;border-radius:99px;margin-bottom:16px}
+.eyebrow.coral{color:var(--coral);background:var(--coral-tint)}
+.eyebrow.teal{color:var(--teal);background:var(--teal-tint)}
+.eyebrow.amber{color:#b8770a;background:var(--amber-tint)}
+.eyebrow.rose{color:var(--rose);background:var(--rose-tint)}
+h1.title{font-size:2.5rem;font-weight:800;margin-bottom:10px}
+.lede{font-size:1.08rem;color:var(--ink-soft);max-width:640px;margin-bottom:8px}
+
+/* section heading inside page */
+.sec{margin-top:46px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.sec-h .n{font-family:'JetBrains Mono';font-weight:600;color:var(--indigo);font-size:.9rem;background:var(--indigo-tint);width:30px;height:30px;display:grid;place-items:center;border-radius:9px;flex-shrink:0}
+.sec-h h2{font-size:1.5rem;font-weight:700}
+.sec-h p{font-size:.9rem;color:var(--ink-faint)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow)}
+.card+.card{margin-top:18px}
+.card h3{font-size:1.12rem;font-weight:700;margin-bottom:8px}
+.card p{color:var(--ink-soft);font-size:.96rem}
+.card p+p{margin-top:10px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+
+/* concept callout */
+.note{border-radius:14px;padding:16px 18px;font-size:.93rem;display:flex;gap:12px;align-items:flex-start}
+.note .ic{flex-shrink:0;font-size:1.1rem;line-height:1.4}
+.note b{font-weight:700}
+.note.idea{background:var(--indigo-tint2);color:var(--ink)}
+.note.idea b{color:var(--indigo-deep)}
+.note.pit{background:var(--amber-tint);color:#7a5400}
+.note.pit b{color:#b8770a}
+.note.good{background:var(--teal-tint);color:#0a5d52}
+.note.good b{color:#0a7363}
+
+/* formula */
+.fml{font-family:'JetBrains Mono';background:var(--indigo-tint2);border:1px dashed #d7d3f7;border-radius:12px;padding:14px 18px;font-size:.95rem;color:var(--indigo-deep);overflow-x:auto;margin:14px 0}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px}
+.frac .top{border-bottom:1.5px solid currentColor;padding:0 5px 1px}
+.frac .bot{padding:1px 5px 0}
+
+/* tables */
+table.dt{width:100%;border-collapse:collapse;font-size:.84rem;margin:8px 0}
+table.dt th,table.dt td{padding:7px 9px;text-align:center;border:1px solid var(--line)}
+table.dt th{background:var(--indigo-tint);color:var(--indigo-deep);font-weight:700;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+table.dt tbody tr:nth-child(even){background:var(--indigo-tint2)}
+table.dt td.yes{color:var(--teal);font-weight:700}
+table.dt td.no{color:var(--rose);font-weight:700}
+
+/* pills/tags */
+.tag{display:inline-block;font-size:.72rem;font-weight:700;padding:3px 10px;border-radius:99px;background:var(--line-soft);color:var(--ink-soft)}
+
+/* buttons */
+.btn{font-family:'Sora';font-weight:600;font-size:.9rem;border:none;border-radius:11px;padding:11px 18px;cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--indigo);color:#fff}
+.btn.pri:hover{background:var(--indigo-deep);transform:translateY(-1px)}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn.sm{padding:8px 13px;font-size:.82rem}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+
+/* selects/inputs */
+select,input[type=text]{font-family:'Inter';font-size:.9rem;font-weight:600;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer}
+select:focus,input:focus{outline:none;border-color:var(--indigo)}
+input[type=range]{accent-color:var(--indigo);height:6px;cursor:pointer}
+
+/* reveal block */
+.reveal{margin-top:12px}
+.reveal-body{display:none;animation:fade .3s}
+.reveal.open .reveal-body{display:block}
+.reveal-tg{cursor:pointer;user-select:none}
+
+/* practice question */
+.quiz-opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:13px 16px;margin-top:9px;cursor:pointer;font-family:inherit;font-size:.92rem;color:var(--ink);transition:.15s;font-weight:500}
+.quiz-opt:hover{border-color:var(--indigo);background:var(--indigo-tint2)}
+.quiz-opt.correct{border-color:var(--teal);background:var(--teal-tint)}
+.quiz-opt.wrong{border-color:var(--rose);background:var(--rose-tint)}
+.quiz-opt .mk{font-weight:700;margin-right:8px;color:var(--ink-faint)}
+.explain{margin-top:12px;border-radius:12px;padding:14px 16px;font-size:.9rem;display:none}
+.explain.show{display:block;animation:fade .3s}
+.explain.ok{background:var(--teal-tint);color:#0a5d52}
+.explain.no{background:var(--rose-tint);color:#9c1b4d}
+.explain b{font-weight:700}
+.explain .opt-why{margin-top:6px;padding-left:14px;border-left:2px solid currentColor;opacity:.85}
+
+/* hero */
+.hero{position:relative;border-radius:26px;overflow:hidden;background:linear-gradient(135deg,#1c1840 0%,#3a2fb0 55%,#5b4fe8 100%);color:#fff;padding:48px 44px;margin-bottom:8px}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .hc{position:relative;z-index:2;max-width:560px}
+.hero h1{font-size:2.7rem;font-weight:800;margin-bottom:14px}
+.hero p{font-size:1.06rem;opacity:.9;margin-bottom:22px}
+.hero .chips{display:flex;gap:10px;flex-wrap:wrap}
+.hero .chip{font-size:.8rem;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:99px;backdrop-filter:blur(4px)}
+
+/* module cards on home */
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.mod:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:transparent}
+.mod .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.mod .mk{width:46px;height:46px;border-radius:13px;display:grid;place-items:center}
+.mod .knum{font-family:'JetBrains Mono';font-weight:600;font-size:.78rem;color:var(--ink-faint)}
+.mod h3{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.mod p{font-size:.88rem;color:var(--ink-soft);margin-bottom:14px}
+.mod .mfoot{display:flex;gap:8px;flex-wrap:wrap}
+
+/* network viz (bayes/nn shared svg helpers) */
+.viz{background:var(--indigo-tint2);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.bn-node{cursor:pointer;transition:.2s}
+.bn-node:hover circle{stroke-width:3}
+
+/* canvas plot */
+.plotwrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+
+/* controls row */
+.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.ctl label{font-size:.8rem;font-weight:600;color:var(--ink-soft);display:flex;flex-direction:column;gap:5px}
+.ctl .val{font-family:'JetBrains Mono';font-weight:600;color:var(--indigo)}
+
+/* result bars */
+.barrow{display:flex;align-items:center;gap:12px;margin-top:10px}
+.barrow .lbl{width:70px;font-weight:700;font-size:.88rem}
+.barrow .track{flex:1;height:26px;background:var(--line-soft);border-radius:8px;overflow:hidden;position:relative}
+.barrow .b{height:100%;border-radius:8px;transition:.5s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-weight:700;font-size:.8rem;font-family:'JetBrains Mono'}
+
+/* steps */
+.step{border-left:2px solid var(--line);padding:0 0 18px 20px;position:relative}
+.step:last-child{padding-bottom:0}
+.step::before{content:'';position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:var(--indigo);border:3px solid #fff;box-shadow:0 0 0 1px var(--indigo)}
+.step h4{font-size:.95rem;font-weight:700;margin-bottom:4px}
+.step p{font-size:.9rem;color:var(--ink-soft)}
+
+/* mobile nav */
+.mtoggle{display:none}
+@media(max-width:880px){
+  .sidebar{position:fixed;left:-300px;transition:.3s;box-shadow:var(--shadow-lg)}
+  .sidebar.open{left:0}
+  .topbar{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .mtoggle{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+  .topbar b{font-family:'Sora';font-weight:800}
+  .wrap{padding:26px 18px 80px}
+  h1.title{font-size:1.9rem}
+  .hero{padding:34px 24px}.hero h1{font-size:2rem}
+  .grid2,.mods{grid-template-columns:1fr}
+  .grid3{grid-template-columns:1fr}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(20,20,46,.4);z-index:45}
+  .scrim.show{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+      <rect width="48" height="48" rx="13" fill="#5B4FE8"/>
+      <circle cx="14" cy="15" r="4" fill="#fff"/><circle cx="14" cy="33" r="4" fill="#fff"/>
+      <circle cx="34" cy="24" r="5" fill="#FF6B4A"/>
+      <path d="M17 16L30 23M17 32L30 25" stroke="#fff" stroke-width="2" opacity=".7"/>
+    </svg>
+    <div class="brand-txt"><b>Ruang PKB</b><span>Pengantar Kecerdasan Buatan</span></div>
+  </div>
+  <button class="nav-item active" data-page="home"><span class="dot"></span>Beranda</button>
+  <div class="nav-label">Modul Kuliah</div>
+  <button class="nav-item" data-page="k09"><span class="dot"></span>Naïve Bayes<span class="nav-num">K09</span></button>
+  <button class="nav-item" data-page="k11"><span class="dot"></span>Bayesian Network<span class="nav-num">K11</span></button>
+  <button class="nav-item" data-page="k12"><span class="dot"></span>Learning from Observation<span class="nav-num">K12</span></button>
+  <button class="nav-item" data-page="k13"><span class="dot"></span>Neural Network<span class="nav-num">K13</span></button>
+  <div class="nav-label">Latihan</div>
+  <button class="nav-item" data-page="quiz"><span class="dot"></span>Kuis Campuran</button>
+  <button class="nav-item" data-page="recall"><span class="dot"></span>Active Recall</button>
+  <div class="side-prog">
+    <div class="pl">Progres belajar</div>
+    <div class="pv"><span id="progVal">0</span>%</div>
+    <div class="bar"><div class="fill" id="progFill"></div></div>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<!-- MAIN -->
+<main class="main">
+  <div class="topbar">
+    <button class="mtoggle" id="mtoggle">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16162E" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <b>Ruang PKB</b>
+  </div>
+  <div id="pages"></div>
+</main>
+</div>
+<script>
+const PAGES={};
+
+/* ===================== HOME ===================== */
+PAGES.home=`
+<div class="wrap">
+  <div class="hero">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hc">
+      <h1>Belajar AI lewat<br>jaringan yang hidup.</h1>
+      <p>Empat modul Pengantar Kecerdasan Buatan — Naïve Bayes, Bayesian Network, Learning from Observation, dan Neural Network — dengan demo yang bisa kamu utak-atik, bukan slide untuk dibaca pasif.</p>
+      <div class="chips">
+        <span class="chip">⚡ Demo interaktif</span>
+        <span class="chip">🧮 Hitung sendiri</span>
+        <span class="chip">✅ Pembahasan kenapa salah</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="mods">
+    <div class="mod" data-go="k09">
+      <div class="mtop"><div class="mk" style="background:var(--coral-tint)">🎲</div><span class="knum">KULIAH 09</span></div>
+      <h3>Naïve Bayes</h3>
+      <p>Klasifikasi berbasis probabilitas dengan asumsi fitur saling bebas. Bangun classifier "main golf" yang menghitung secara langsung.</p>
+      <div class="mfoot"><span class="tag">Bayes Rule</span><span class="tag">Likelihood</span><span class="tag">Laplace smoothing</span></div>
+    </div>
+    <div class="mod" data-go="k11">
+      <div class="mtop"><div class="mk" style="background:var(--indigo-tint)">🕸️</div><span class="knum">KULIAH 11</span></div>
+      <h3>Bayesian Network</h3>
+      <p>Modelkan ketergantungan antar variabel lewat graf. Klik node, lihat CPT, dan rasakan efek "explaining away".</p>
+      <div class="mfoot"><span class="tag">DAG</span><span class="tag">CPT</span><span class="tag">Inference</span></div>
+    </div>
+    <div class="mod" data-go="k12">
+      <div class="mtop"><div class="mk" style="background:var(--teal-tint)">🌳</div><span class="knum">KULIAH 12</span></div>
+      <h3>Learning from Observation</h3>
+      <p>Decision tree & algoritma ID3. Kalkulator entropy dan information gain langsung di dataset cuaca.</p>
+      <div class="mfoot"><span class="tag">Entropy</span><span class="tag">Information Gain</span><span class="tag">ID3</span></div>
+    </div>
+    <div class="mod" data-go="k13">
+      <div class="mtop"><div class="mk" style="background:var(--rose-tint)">🧠</div><span class="knum">KULIAH 13</span></div>
+      <h3>Neural Network</h3>
+      <p>Dari neuron tunggal sampai backpropagation. Geser bobot, lihat sinyal mengalir, dan latih satu neuron langkah demi langkah.</p>
+      <div class="mfoot"><span class="tag">Forward prop</span><span class="tag">Gradient descent</span><span class="tag">Backprop</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:24px;display:flex;gap:20px;align-items:center;flex-wrap:wrap">
+    <div style="flex:1;min-width:240px">
+      <h3>Cara pakai ruang ini</h3>
+      <p>Setiap modul mengikuti alur yang sama: <b>konsep → contoh dihitung → demo interaktif → latihan → jebakan</b>. Jangan cuma baca — geser slider, jawab soal, dan cek kenapa pilihanmu benar atau salah. Active recall di akhir buat menguji ingatan tanpa contekan.</p>
+    </div>
+    <button class="btn pri" data-go="k09">Mulai dari K09 →</button>
+  </div>
+</div>`;
+
+/* ===================== K09 NAÏVE BAYES ===================== */
+PAGES.k09=`
+<div class="wrap">
+  <span class="eyebrow coral">Kuliah 09 · Reasoning dengan probabilitas</span>
+  <h1 class="title">Naïve Bayes</h1>
+  <p class="lede">Classifier paling sederhana yang masih sangat kuat: ia menebak kelas dengan menghitung probabilitas, lalu memilih yang paling mungkin — dengan satu asumsi "naif" yang membuat hitungannya jadi gampang.</p>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">1</span><div><h2>Fondasi: Bayes Rule</h2><p>Cara memperbarui keyakinan setelah melihat bukti.</p></div></div>
+    <div class="card">
+      <p>Bayes Rule menjawab: "Setelah saya melihat bukti <b>E</b>, seberapa mungkin hipotesis <b>H</b> benar?"</p>
+      <div class="fml">P(H | E) = <span class="frac"><span class="top">P(E | H) · P(H)</span><span class="bot">P(E)</span></span></div>
+      <div class="grid3" style="margin-top:6px">
+        <div class="note idea"><span class="ic">①</span><div><b>Prior</b> P(H)<br><span style="font-size:.85rem">keyakinan awal sebelum lihat bukti</span></div></div>
+        <div class="note idea"><span class="ic">②</span><div><b>Likelihood</b> P(E|H)<br><span style="font-size:.85rem">seberapa cocok bukti jika H benar</span></div></div>
+        <div class="note idea"><span class="ic">③</span><div><b>Posterior</b> P(H|E)<br><span style="font-size:.85rem">keyakinan baru setelah lihat bukti</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">2</span><div><h2>Asumsi "naif"</h2><p>Semua fitur dianggap saling bebas bila kelas diketahui.</p></div></div>
+    <div class="card">
+      <p>Kalau ada banyak fitur X₁…Xₙ, menghitung P(X₁,…,Xₙ | Y) itu mahal. Naïve Bayes menyederhanakannya dengan menganggap tiap fitur <b>independen secara kondisional</b> terhadap kelas:</p>
+      <div class="fml">P(Y | X₁…Xₙ) ∝ P(Y) · ∏<sub>i</sub> P(X<sub>i</sub> | Y)</div>
+      <div class="note pit"><span class="ic">⚠️</span><div><b>Kenapa disebut naif?</b> Di dunia nyata fitur sering berkorelasi (daun menguning & ada bercak bisa muncul bersamaan). Naïve Bayes mengabaikan korelasi itu. Anehnya, ia tetap sering akurat untuk klasifikasi karena kita cuma butuh <b>urutan</b> probabilitas, bukan nilai persisnya.</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">3</span><div><h2>Demo: Classifier "Main Golf"</h2><p>Pilih kondisi cuaca, lihat Naïve Bayes memutuskan.</p></div></div>
+    <div class="card">
+      <p style="margin-bottom:14px">Dataset 14 hari (9 hari main, 5 hari tidak). Pilih kondisi hari ini, lalu tekan <b>Klasifikasi</b> untuk melihat seluruh perhitungan probabilitasnya.</p>
+      <div class="ctl" id="nbControls">
+        <label>Outlook<select id="nbOutlook"><option>Sunny</option><option>Overcast</option><option>Rainy</option></select></label>
+        <label>Temperature<select id="nbTemp"><option>Hot</option><option>Mild</option><option>Cool</option></select></label>
+        <label>Humidity<select id="nbHum"><option>High</option><option>Normal</option></select></label>
+        <label>Windy<select id="nbWind"><option>False</option><option>True</option></select></label>
+        <button class="btn pri sm" id="nbRun" style="align-self:flex-end">Klasifikasi →</button>
+      </div>
+      <div id="nbResult" style="margin-top:18px"></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:1rem">Tabel likelihood (yang dipakai demo)</h3>
+      <p style="font-size:.85rem;margin-bottom:6px">Angka = (jumlah hari dengan nilai itu) ÷ (total hari di kelas tsb). Total Yes = 9, total No = 5.</p>
+      <div style="overflow-x:auto"><table class="dt" id="nbLikeTable"></table></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">4</span><div><h2>Masalah zero-frequency & Laplace smoothing</h2><p>Apa jadinya kalau sebuah nilai tak pernah muncul di data?</p></div></div>
+    <div class="card">
+      <p>Bayangkan saat training, kelas "No" <b>tidak pernah</b> muncul dengan Outlook = Overcast. Maka P(Overcast | No) = 0/5 = 0. Karena Naïve Bayes <b>mengalikan</b> semua likelihood, satu angka nol membuat seluruh hasil jadi nol — fitur lain diabaikan total.</p>
+      <div class="note pit"><span class="ic">⚠️</span><div><b>Zero-frequency problem:</b> probabilitas 0 "membunuh" perkalian. Padahal belum tentu kombinasi itu mustahil — mungkin hanya belum terlihat di data training.</div></div>
+      <p style="margin-top:14px"><b>Solusi — Laplace (additive) smoothing:</b> tambahkan konstanta α (biasanya 1) ke setiap hitungan, supaya tidak ada yang nol.</p>
+      <div class="fml">P(X<sub>i</sub> | Y) = <span class="frac"><span class="top">count(X<sub>i</sub>, Y) + α</span><span class="bot">count(Y) + α · k</span></span> &nbsp;&nbsp;<span style="font-size:.82rem;color:var(--ink-faint)">k = jumlah nilai berbeda fitur</span></div>
+      <div class="ctl" style="margin-top:6px">
+        <label>α (smoothing) <input type="range" id="smAlpha" min="0" max="3" step="0.5" value="0" style="width:160px"><span class="val" id="smAlphaV">0</span></label>
+      </div>
+      <p style="margin-top:10px;font-size:.9rem">Contoh: count(Overcast, No) = 0, count(No) = 5, k = 3 (Sunny/Overcast/Rainy).</p>
+      <div id="smOut" class="fml" style="background:var(--teal-tint);border-color:#b5e8df;color:#0a5d52"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">5</span><div><h2>Latihan</h2><p>Cek pemahamanmu.</p></div></div>
+    <div class="card" data-quiz='{
+      "q":"Untuk hari X = (Sunny, Cool, High, True), classifier menghitung P(Yes|X) ∝ 0.0053 dan P(No|X) ∝ 0.0206. Apa keputusannya dan kenapa nilainya tidak menjumlah jadi 1?",
+      "opts":[
+        {"t":"Main golf (Yes), karena 0.0053 angka positif","why":"Salah arah: kita memilih kelas dengan probabilitas <b>lebih besar</b>, dan 0.0206 (No) > 0.0053 (Yes)."},
+        {"t":"Tidak main (No), karena 0.0206 > 0.0053; nilainya belum dinormalisasi","why":"Benar. Kita pilih posterior terbesar. Lambang ∝ berarti kita membuang penyebut P(E) yang sama untuk semua kelas, jadi angka mentahnya belum dinormalisasi. Normalisasi: No = 0.0206/(0.0206+0.0053) ≈ 0.80."},
+        {"t":"Tidak bisa diputuskan karena keduanya < 1","why":"Salah. Probabilitas memang selalu ≤ 1; besar-kecil antar kelas tetap bisa dibandingkan."},
+        {"t":"Main golf, karena selisihnya terlalu kecil untuk dipercaya","why":"Salah. Naïve Bayes selalu memilih kelas dengan posterior tertinggi, sekecil apa pun selisihnya."}
+      ],"correct":1}'></div>
+  </div>
+
+  <div class="sec">
+    <div class="note good"><span class="ic">🎯</span><div><b>Take-home:</b> Naïve Bayes = Bayes Rule + asumsi independensi fitur. Hitung prior × hasil kali likelihood untuk tiap kelas, pilih yang terbesar. Pakai Laplace smoothing agar nol tak merusak perkalian.</div></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn pri" data-done="k09" data-go="k11">Tandai selesai & lanjut ke Bayesian Network →</button></div>
+  </div>
+</div>`;
+/* ===================== K11 BAYESIAN NETWORK ===================== */
+PAGES.k11=`
+<div class="wrap">
+  <span class="eyebrow">Kuliah 11 · Reasoning under uncertainty</span>
+  <h1 class="title">Bayesian Network</h1>
+  <p class="lede">Saat fitur saling bergantung, asumsi naif gugur. Bayesian Network memodelkan ketergantungan itu secara eksplisit sebagai graf berarah — lalu memakai strukturnya untuk menjawab pertanyaan "seberapa mungkin?".</p>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">1</span><div><h2>Dari Naïve Bayes ke jaringan</h2><p>Kenapa kita butuh model yang lebih kaya.</p></div></div>
+    <div class="grid2">
+      <div class="card"><h3 style="font-size:1rem">Naïve Bayes</h3><p>Semua fitur menggantung langsung dari kelas, dianggap saling bebas. Cepat, tapi buta terhadap hubungan antar fitur.</p></div>
+      <div class="card"><h3 style="font-size:1rem">Bayesian Network</h3><p>Variabel = <b>node</b>, panah sebab-akibat = <b>edge</b>, dan tiap node punya <b>CPT</b> (Conditional Probability Table). Dependency dimodelkan, bukan diabaikan.</p></div>
+    </div>
+    <div class="card">
+      <p><b>Bayesian Network adalah Directed Acyclic Graph (DAG):</b> panah punya arah (X → Y artinya X parent dari Y) dan <b>tidak boleh ada siklus</b>. Struktur ini menyimpan distribusi gabungan secara ringkas lewat faktorisasi:</p>
+      <div class="fml">P(X₁,…,Xₙ) = ∏<sub>i</sub> P(X<sub>i</sub> | Parents(X<sub>i</sub>))</div>
+      <p style="font-size:.9rem">Untuk jaringan klasik di bawah: P(C,S,R,W) = P(C) · P(S|C) · P(R|C) · P(W|S,R). Tiap node cukup menyimpan probabilitas terhadap parent-nya saja.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">2</span><div><h2>Jaringan klasik: Rumput Basah</h2><p>Klik node untuk melihat CPT-nya.</p></div></div>
+    <div class="card">
+      <div class="viz">
+        <svg id="bnGraph" viewBox="0 0 520 300" style="width:100%;max-width:520px;display:block;margin:0 auto"></svg>
+      </div>
+      <div id="bnCPT" style="margin-top:14px"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">3</span><div><h2>Tiga struktur dasar</h2><p>Pola yang menentukan kapan variabel saling bebas.</p></div></div>
+    <div class="grid3">
+      <div class="card" style="text-align:center"><svg viewBox="0 0 120 90" style="width:120px;margin:0 auto"><defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5B4FE8"/></marker></defs><circle cx="20" cy="45" r="13" fill="#EEECFD" stroke="#5B4FE8" stroke-width="2"/><text x="20" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3A2FB0">A</text><circle cx="60" cy="45" r="13" fill="#EEECFD" stroke="#5B4FE8" stroke-width="2"/><text x="60" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3A2FB0">B</text><circle cx="100" cy="45" r="13" fill="#EEECFD" stroke="#5B4FE8" stroke-width="2"/><text x="100" y="50" text-anchor="middle" font-size="12" font-weight="700" fill="#3A2FB0">C</text><line x1="34" y1="45" x2="45" y2="45" stroke="#5B4FE8" stroke-width="2" marker-end="url(#ar1)"/><line x1="74" y1="45" x2="85" y2="45" stroke="#5B4FE8" stroke-width="2" marker-end="url(#ar1)"/></svg><h3 style="font-size:.98rem;margin-top:8px">Chain (rantai)</h3><p style="font-size:.85rem">A → B → C. A & C dependen, tapi jadi <b>bebas bila B diketahui</b>.</p></div>
+      <div class="card" style="text-align:center"><svg viewBox="0 0 120 90" style="width:120px;margin:0 auto"><circle cx="60" cy="22" r="13" fill="#DFF6F2" stroke="#10B5A0" stroke-width="2"/><text x="60" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#0a7363">B</text><circle cx="25" cy="70" r="13" fill="#DFF6F2" stroke="#10B5A0" stroke-width="2"/><text x="25" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#0a7363">A</text><circle cx="95" cy="70" r="13" fill="#DFF6F2" stroke="#10B5A0" stroke-width="2"/><text x="95" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#0a7363">C</text><defs><marker id="ar2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#10B5A0"/></marker></defs><line x1="52" y1="32" x2="33" y2="58" stroke="#10B5A0" stroke-width="2" marker-end="url(#ar2)"/><line x1="68" y1="32" x2="87" y2="58" stroke="#10B5A0" stroke-width="2" marker-end="url(#ar2)"/></svg><h3 style="font-size:.98rem;margin-top:8px">Fork (sebab umum)</h3><p style="font-size:.85rem">B → A, B → C. A & C dependen, tapi jadi <b>bebas bila B diketahui</b>.</p></div>
+      <div class="card" style="text-align:center"><svg viewBox="0 0 120 90" style="width:120px;margin:0 auto"><circle cx="25" cy="22" r="13" fill="#FFEDE8" stroke="#FF6B4A" stroke-width="2"/><text x="25" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#c43e22">A</text><circle cx="95" cy="22" r="13" fill="#FFEDE8" stroke="#FF6B4A" stroke-width="2"/><text x="95" y="27" text-anchor="middle" font-size="12" font-weight="700" fill="#c43e22">C</text><circle cx="60" cy="70" r="13" fill="#FFEDE8" stroke="#FF6B4A" stroke-width="2"/><text x="60" y="75" text-anchor="middle" font-size="12" font-weight="700" fill="#c43e22">B</text><defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#FF6B4A"/></marker></defs><line x1="33" y1="32" x2="52" y2="58" stroke="#FF6B4A" stroke-width="2" marker-end="url(#ar3)"/><line x1="87" y1="32" x2="68" y2="58" stroke="#FF6B4A" stroke-width="2" marker-end="url(#ar3)"/></svg><h3 style="font-size:.98rem;margin-top:8px">Collider (sebab umum efek)</h3><p style="font-size:.85rem">A → B ← C. A & C <b>bebas</b>, tapi jadi <b>dependen bila B diketahui</b>.</p></div>
+    </div>
+    <div class="note idea"><span class="ic">💡</span><div>Collider itu kebalikan intuisi: mengamati efek bersama justru <b>menciptakan</b> ketergantungan antar dua sebab yang tadinya bebas. Inilah dasar fenomena "explaining away".</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">4</span><div><h2>Demo: Explaining Away</h2><p>Dua sebab bersaing menjelaskan satu efek.</p></div></div>
+    <div class="card">
+      <p style="margin-bottom:12px">Struktur collider: <b>Rain → WetGrass ← Sprinkler</b>. Atur bukti yang kamu amati, lihat bagaimana peluang hujan berubah. Perhatikan saat kamu tahu sprinkler menyala — peluang hujan justru <b>turun</b> karena sprinkler sudah menjelaskan rumput basah.</p>
+      <div class="ctl" style="margin-bottom:8px">
+        <label>Rumput basah?<select id="eaWet"><option value="na">tidak tahu</option><option value="1" selected>basah</option><option value="0">kering</option></select></label>
+        <label>Sprinkler?<select id="eaSpr"><option value="na" selected>tidak tahu</option><option value="1">menyala</option><option value="0">mati</option></select></label>
+      </div>
+      <div id="eaResult"></div>
+      <div class="note idea" style="margin-top:12px"><span class="ic">🔎</span><div id="eaMsg"></div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">5</span><div><h2>Empat jenis inferensi</h2><p>Arah reasoning yang bisa dijawab jaringan.</p></div></div>
+    <div class="grid2">
+      <div class="card"><span class="tag" style="background:var(--teal-tint);color:#0a7363">Diagnostic</span><h3 style="font-size:1rem;margin-top:8px">Efek → Sebab</h3><p>"Rumput basah, apa hujan?" → P(Rain | Wet)</p></div>
+      <div class="card"><span class="tag" style="background:var(--coral-tint);color:#c43e22">Causal</span><h3 style="font-size:1rem;margin-top:8px">Sebab → Efek</h3><p>"Sprinkler menyala, apa rumput basah?" → P(Wet | Spr)</p></div>
+      <div class="card"><span class="tag" style="background:var(--indigo-tint);color:var(--indigo-deep)">Intercausal</span><h3 style="font-size:1rem;margin-top:8px">Explaining away</h3><p>"Rumput basah & sprinkler menyala, apa hujan?" → P(Rain | Wet, Spr)</p></div>
+      <div class="card"><span class="tag" style="background:var(--amber-tint);color:#b8770a">Mixed</span><h3 style="font-size:1rem;margin-top:8px">Kombinasi arah</h3><p>Bukti di node sebab & akibat sekaligus, ada variabel tersembunyi yang dimarginalisasi.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">6</span><div><h2>Latihan terbimbing</h2><p>Empat soal berjenjang. Coba dulu, baru buka pembahasan.</p></div></div>
+    <div id="bnExercises"></div>
+  </div>
+
+  <div class="sec">
+    <div class="note good"><span class="ic">🎯</span><div><b>Take-home:</b> Struktur graf menjelaskan <b>hubungan</b> antar variabel; CPT menjelaskan <b>kekuatannya</b>; inferensi menjawab pertanyaan dari bukti. Kunci hitungan: pakai Bayes Rule, dan <b>marginalisasi</b> setiap variabel yang tidak diketahui.</div></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn pri" data-done="k11" data-go="k12">Tandai selesai & lanjut ke Learning from Observation →</button></div>
+  </div>
+</div>`;
+/* ===================== K12 LEARNING FROM OBSERVATION ===================== */
+PAGES.k12=`
+<div class="wrap">
+  <span class="eyebrow teal">Kuliah 12 · Agen yang belajar dari pengalaman</span>
+  <h1 class="title">Learning from Observation</h1>
+  <p class="lede">Daripada memprogram semua aturan, kita bangun agen yang menyimpulkan aturan sendiri dari contoh. Inti modul ini: <b>decision tree</b> dan algoritma <b>ID3</b> yang memilih atribut paling informatif lewat ukuran entropy.</p>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">1</span><div><h2>Tiga jenis pembelajaran</h2><p>Bagaimana agen memperbaiki perilakunya.</p></div></div>
+    <div class="grid3">
+      <div class="card"><div class="mk" style="background:var(--teal-tint);width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px">🏷️</div><h3 style="font-size:1rem">Supervised</h3><p style="font-size:.88rem">Belajar memetakan input → output dari contoh ber-label (input & jawaban benar diketahui). Contoh: decision tree, klasifikasi.</p></div>
+      <div class="card"><div class="mk" style="background:var(--indigo-tint);width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px">🔍</div><h3 style="font-size:1rem">Unsupervised</h3><p style="font-size:.88rem">Hanya diberi data tanpa label; harus menemukan pola sendiri. Contoh: clustering pola "morning rush hour".</p></div>
+      <div class="card"><div class="mk" style="background:var(--coral-tint);width:40px;height:40px;border-radius:11px;display:grid;place-items:center;margin-bottom:10px">🎮</div><h3 style="font-size:1rem">Reinforcement</h3><p style="font-size:.88rem">Mengambil aksi, lalu menerima sinyal reward (good/bad). Belajar memaksimalkan reward dari pengalaman.</p></div>
+    </div>
+    <div class="note idea"><span class="ic">💡</span><div><b>Inductive learning:</b> menyimpulkan fungsi umum dari contoh-contoh khusus. Prinsipnya — pilih hipotesis yang <b>konsisten</b> dengan data tapi sesederhana mungkin (Occam's razor). Ini sebenarnya versi formal dari metode ilmiah.</div></div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">2</span><div><h2>Dataset cuaca: main tenis?</h2><p>14 contoh, 4 atribut, 1 keputusan.</p></div></div>
+    <div class="card">
+      <div style="overflow-x:auto"><table class="dt" id="dtData"></table></div>
+      <p style="font-size:.85rem;margin-top:8px;color:var(--ink-faint)">Total: 9 hari "Yes" main, 5 hari "No". Tugas decision tree: temukan atribut mana yang harus ditanya lebih dulu.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">3</span><div><h2>Entropy: ukuran "kekacauan"</h2><p>Seberapa campur aduk label di sebuah kelompok.</p></div></div>
+    <div class="card">
+      <div class="fml">Entropy(S) = − p log₂ p − q log₂ q</div>
+      <p>p = proporsi positif, q = proporsi negatif. Entropy <b>maksimum (1 bit)</b> saat 50:50 (paling tidak pasti), <b>minimum (0)</b> saat semua satu kelas (paling murni).</p>
+      <div class="plotwrap" style="margin-top:12px">
+        <p style="font-size:.85rem;margin-bottom:8px">Geser komposisi sebuah node (berapa "Yes" dari total 8):</p>
+        <div class="ctl"><label>Jumlah Yes <input type="range" id="enYes" min="0" max="8" step="1" value="4" style="width:200px"><span class="val" id="enYesV">4 dari 8</span></label></div>
+        <canvas id="enCanvas" width="600" height="160" style="width:100%;margin-top:10px"></canvas>
+        <div id="enOut" class="fml" style="margin-top:4px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">4</span><div><h2>Information Gain & ID3</h2><p>Pilih atribut yang paling mengurangi entropy.</p></div></div>
+    <div class="card">
+      <div class="fml">Gain(S, A) = Entropy(S) − ∑<sub>v</sub> <span class="frac"><span class="top">|S<sub>v</sub>|</span><span class="bot">|S|</span></span> · Entropy(S<sub>v</sub>)</div>
+      <p>ID3 menghitung gain untuk setiap atribut, lalu memilih yang <b>tertinggi</b> sebagai akar pohon. Entropy awal dataset ini = <b>0.940 bit</b>. Klik tiap atribut untuk melihat perhitungannya:</p>
+      <div class="ctl" style="margin-top:12px" id="igButtons">
+        <button class="btn ghost sm" data-attr="Outlook">Outlook</button>
+        <button class="btn ghost sm" data-attr="Temperature">Temperature</button>
+        <button class="btn ghost sm" data-attr="Humidity">Humidity</button>
+        <button class="btn ghost sm" data-attr="Windy">Windy</button>
+      </div>
+      <div id="igOut" style="margin-top:14px"></div>
+      <div id="igBars" style="margin-top:16px"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">5</span><div><h2>Pohon hasil & aturannya</h2><p>Outlook menang → jadi akar. Lanjut rekursif.</p></div></div>
+    <div class="card">
+      <div class="viz"><svg id="dtTree" viewBox="0 0 560 300" style="width:100%;display:block"></svg></div>
+      <h3 style="font-size:1rem;margin-top:16px">Pohon → aturan IF–THEN</h3>
+      <div class="mono" style="font-size:.84rem;background:var(--indigo-tint2);border-radius:12px;padding:14px;margin-top:8px;line-height:1.9">
+        R1: <b>IF</b> Outlook=Sunny <b>AND</b> Humidity=High <b>THEN</b> Play=<span style="color:var(--rose)">No</span><br>
+        R2: <b>IF</b> Outlook=Sunny <b>AND</b> Humidity=Normal <b>THEN</b> Play=<span style="color:var(--teal)">Yes</span><br>
+        R3: <b>IF</b> Outlook=Overcast <b>THEN</b> Play=<span style="color:var(--teal)">Yes</span><br>
+        R4: <b>IF</b> Outlook=Rain <b>AND</b> Windy=True <b>THEN</b> Play=<span style="color:var(--rose)">No</span><br>
+        R5: <b>IF</b> Outlook=Rain <b>AND</b> Windy=False <b>THEN</b> Play=<span style="color:var(--teal)">Yes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">6</span><div><h2>Latihan</h2></div></div>
+    <div class="card" data-quiz='{
+      "q":"Kenapa ID3 memilih Outlook sebagai akar pohon, bukan Temperature?",
+      "opts":[
+        {"t":"Karena Outlook punya nilai berbeda paling banyak","why":"Salah. Jumlah nilai bukan kriterianya — justru atribut dengan banyak nilai bisa menyesatkan. ID3 memakai information gain."},
+        {"t":"Karena Gain(Outlook) ≈ 0.247 paling tinggi, paling banyak mengurangi entropy","why":"Benar. Outlook menghasilkan cabang Overcast yang murni (4 Yes, 0 No → entropy 0), sehingga rata-rata entropy sisa terkecil dan gain-nya tertinggi (0.247 vs Temperature 0.029)."},
+        {"t":"Karena Outlook muncul pertama di kolom tabel","why":"Salah. Urutan kolom tidak relevan; ID3 mengevaluasi semua atribut lewat gain."},
+        {"t":"Karena Temperature punya entropy 0","why":"Salah. Temperature tidak menghasilkan cabang murni; entropy sisanya tinggi (0.911), jadi gain-nya justru terkecil."}
+      ],"correct":1}'></div>
+  </div>
+
+  <div class="sec">
+    <div class="note good"><span class="ic">🎯</span><div><b>Take-home:</b> Decision tree belajar dengan memilih atribut ber-<b>information gain</b> tertinggi di tiap simpul (ID3). Entropy mengukur ketidakmurnian; gain mengukur seberapa banyak sebuah pertanyaan merapikannya. Pohon lalu diterjemahkan jadi aturan IF–THEN yang mudah dibaca.</div></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn pri" data-done="k12" data-go="k13">Tandai selesai & lanjut ke Neural Network →</button></div>
+  </div>
+</div>`;
+/* ===================== K13 NEURAL NETWORK ===================== */
+PAGES.k13=`
+<div class="wrap">
+  <span class="eyebrow rose">Kuliah 13 · Fondasi deep learning</span>
+  <h1 class="title">Neural Network</h1>
+  <p class="lede">Diilhami otak, tapi sebenarnya abstraksi matematis sederhana yang diulang banyak kali. Modul ini menelusuri sinyal dari satu neuron, lewat forward propagation, sampai cara jaringan <b>belajar</b> lewat backpropagation.</p>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">1</span><div><h2>Anatomi satu neuron</h2><p>Input × bobot, jumlahkan, beri fungsi aktivasi.</p></div></div>
+    <div class="card">
+      <div class="viz"><svg id="neuronSvg" viewBox="0 0 520 220" style="width:100%;max-width:520px;display:block;margin:0 auto"></svg></div>
+      <div class="fml" style="text-align:center;font-size:1.05rem">z = a₁w₁ + a₂w₂ + … + b &nbsp;→&nbsp; output = σ(z)</div>
+      <p style="font-size:.9rem">Tiap input <b>a</b> dikalikan bobot <b>w</b>, dijumlahkan dengan bias <b>b</b> menghasilkan <b>z</b>. Lalu fungsi aktivasi σ mengubah z jadi output. Tanpa aktivasi non-linear, menumpuk berapa pun layer tetap setara satu model linear.</p>
+      <div class="note idea"><span class="ic">🧬</span><div><b>Akar sejarah:</b> McCulloch–Pitts (1943) neuron logis → Rosenblatt (1958) perceptron yang bisa belajar → Minsky–Papert (1969) menunjukkan perceptron gagal di XOR → Rumelhart, Hinton, Williams (1986) mempopulerkan backpropagation untuk jaringan multilayer.</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">2</span><div><h2>Fungsi aktivasi</h2><p>Geser z, lihat bentuk tiap fungsi.</p></div></div>
+    <div class="card">
+      <div class="ctl" id="actBtns"><button class="btn pri sm" data-act="sigmoid">Sigmoid</button><button class="btn ghost sm" data-act="tanh">Tanh</button><button class="btn ghost sm" data-act="relu">ReLU</button></div>
+      <div class="plotwrap" style="margin-top:12px">
+        <canvas id="actCanvas" width="600" height="260" style="width:100%"></canvas>
+        <div class="ctl" style="margin-top:10px"><label>nilai z <input type="range" id="actZ" min="-6" max="6" step="0.1" value="0" style="width:240px"><span class="val" id="actZV">0.0</span></label><div class="val" id="actOut" style="font-size:1rem"></div></div>
+      </div>
+      <div class="grid3" style="margin-top:6px">
+        <div class="note idea" style="font-size:.82rem"><div><b>Sigmoid</b> → (0,1). Untuk klasifikasi biner / probabilitas.</div></div>
+        <div class="note idea" style="font-size:.82rem"><div><b>Tanh</b> → (−1,1). Berpusat di nol, sering lebih stabil dari sigmoid.</div></div>
+        <div class="note idea" style="font-size:.82rem"><div><b>ReLU</b> = max(0,z). Murah & andalan deep learning modern.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">3</span><div><h2>Demo: Forward Propagation</h2><p>Geser input & bobot, lihat sinyal mengalir.</p></div></div>
+    <div class="card">
+      <p style="margin-bottom:12px">Jaringan 2-input → 2 neuron hidden → 1 output, semua pakai sigmoid. Ubah nilai, perhitungan diperbarui langsung.</p>
+      <div class="viz"><svg id="fpSvg" viewBox="0 0 560 260" style="width:100%;display:block"></svg></div>
+      <div class="ctl" style="margin-top:14px">
+        <label>x₁ <input type="range" id="fpx1" min="-1" max="1" step="0.1" value="0.8"><span class="val" id="fpx1v">0.8</span></label>
+        <label>x₂ <input type="range" id="fpx2" min="-1" max="1" step="0.1" value="0.4"><span class="val" id="fpx2v">0.4</span></label>
+      </div>
+      <div id="fpMath" class="mono" style="font-size:.82rem;background:var(--indigo-tint2);border-radius:12px;padding:14px;margin-top:12px;line-height:1.8"></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">4</span><div><h2>Loss & Gradient Descent</h2><p>Mengukur error, lalu turun menuju minimum.</p></div></div>
+    <div class="card">
+      <p>Setelah output ŷ keluar, kita ukur jaraknya dari target y dengan <b>loss</b>. Untuk regresi: MSE = ½(ŷ − y)². Gradien <span class="mono">∂L/∂w</span> memberi tahu arah: turunkan bobot berlawanan gradien supaya loss mengecil.</p>
+      <div class="fml">w<sub>baru</sub> = w<sub>lama</sub> − η · <span class="frac"><span class="top">∂L</span><span class="bot">∂w</span></span> &nbsp;&nbsp;<span style="font-size:.82rem;color:var(--ink-faint)">η = learning rate</span></div>
+      <div class="plotwrap">
+        <p style="font-size:.85rem;margin-bottom:6px">Bola = posisi bobot di permukaan loss. Tekan untuk meluncur ke minimum.</p>
+        <canvas id="gdCanvas" width="600" height="240" style="width:100%"></canvas>
+        <div class="ctl" style="margin-top:8px"><button class="btn pri sm" id="gdStep">Satu langkah</button><button class="btn ghost sm" id="gdRun">Jalankan ▶</button><button class="btn ghost sm" id="gdReset">Reset</button><label>learning rate <input type="range" id="gdLr" min="0.05" max="0.95" step="0.05" value="0.3" style="width:120px"><span class="val" id="gdLrV">0.30</span></label></div>
+      </div>
+      <div class="note pit"><span class="ic">⚠️</span><div>η terlalu besar → bola memantul melewati minimum / divergen. Terlalu kecil → belajar sangat lambat. Coba geser learning rate sampai ekstrem dan lihat sendiri.</div></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">5</span><div><h2>Backpropagation langkah demi langkah</h2><p>Satu neuron, satu input — dihitung lengkap lalu dilatih.</p></div></div>
+    <div class="card">
+      <p>Setup: x = 2, w = 0.5, b = 0.1, target y = 1, sigmoid, learning rate η = 0.1. Tekan tiap langkah untuk melihat aturan rantai bekerja.</p>
+      <div id="bpSteps" style="margin-top:14px"></div>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button class="btn pri sm" id="bpTrain">Latih 1 epoch ↻</button>
+        <button class="btn ghost sm" id="bpReset">Reset bobot</button>
+        <span class="mono" id="bpStatus" style="font-size:.85rem;color:var(--ink-soft)"></span>
+      </div>
+      <canvas id="bpLoss" width="600" height="120" style="width:100%;margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:10px"></canvas>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="sec-h"><span class="n">6</span><div><h2>Latihan</h2></div></div>
+    <div class="card" data-quiz='{
+      "q":"Pada contoh backprop, gradien ∂L/∂w = −0.094 (negatif). Apa artinya untuk pembaruan bobot?",
+      "opts":[
+        {"t":"Bobot harus diturunkan karena gradien negatif","why":"Salah. Aturan update w − η·(∂L/∂w): dengan gradien negatif, −η·(negatif) = positif, jadi bobot justru <b>naik</b>."},
+        {"t":"Bobot dinaikkan, karena menaikkan w akan menurunkan loss","why":"Benar. Gradien negatif berarti loss turun saat w naik. Update w − η·(−0.094) = w + 0.0094, sehingga bobot bertambah dan prediksi mendekati target y=1."},
+        {"t":"Loss sudah minimum, tidak perlu update","why":"Salah. Gradien ≠ 0 berarti belum di minimum; masih ada arah untuk memperbaiki."},
+        {"t":"Learning rate harus dibuat negatif","why":"Salah. η selalu positif; tanda arah sudah ditangani oleh tanda gradien dalam rumus update."}
+      ],"correct":1}'></div>
+  </div>
+
+  <div class="sec">
+    <div class="note good"><span class="ic">🎯</span><div><b>Take-home:</b> Forward propagation menghitung prediksi; loss mengukur error; backpropagation memakai <b>aturan rantai</b> untuk menghitung kontribusi tiap bobot ke loss; gradient descent memperbarui bobot. Ulangi ribuan kali → jaringan belajar pola non-linear.</div></div>
+    <div style="text-align:center;margin-top:20px"><button class="btn pri" data-done="k13" data-go="quiz">Tandai selesai & uji semua di Kuis →</button></div>
+  </div>
+</div>`;
+
+/* ===================== QUIZ ===================== */
+PAGES.quiz=`
+<div class="wrap">
+  <span class="eyebrow amber">Latihan · Semua modul</span>
+  <h1 class="title">Kuis Campuran</h1>
+  <p class="lede">Sepuluh soal acak dari keempat modul. Setiap jawaban diberi penjelasan kenapa benar atau salah — supaya kamu paham, bukan menghafal.</p>
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:8px">
+    <div><b id="qScore" style="font-family:Sora;font-size:1.3rem">0 / 0</b><span style="color:var(--ink-faint);font-size:.85rem;margin-left:8px">terjawab benar</span></div>
+    <div style="display:flex;gap:10px"><button class="btn ghost sm" id="qShuffle">Acak ulang ↻</button></div>
+  </div>
+  <div id="quizList" style="margin-top:18px"></div>
+</div>`;
+
+/* ===================== RECALL ===================== */
+PAGES.recall=`
+<div class="wrap">
+  <span class="eyebrow">Latihan · Active recall</span>
+  <h1 class="title">Active Recall</h1>
+  <p class="lede">Tulis jawabanmu dari ingatan dulu, baru bandingkan dengan jawaban model. Menarik kembali ingatan jauh lebih kuat daripada membaca ulang.</p>
+  <div id="recallList" style="margin-top:18px"></div>
+</div>`;
+/* =================================================================
+   APP ENGINE
+==================================================================*/
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pagesEl=$('#pages');
+
+let progress={};
+try{progress=JSON.parse(localStorage.getItem('pkbProg')||'{}')}catch(e){progress={}}
+function saveProg(){try{localStorage.setItem('pkbProg',JSON.stringify(progress))}catch(e){}}
+function updateProg(){const mods=['k09','k11','k12','k13'];const pct=Math.round(mods.filter(m=>progress[m]).length/mods.length*100);$('#progVal').textContent=pct;$('#progFill').style.width=pct+'%';}
+
+function show(page){pagesEl.innerHTML=`<div class="page active">${PAGES[page]||PAGES.home}</div>`;$$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));window.scrollTo(0,0);closeSidebar();initPage(page);}
+$$('.nav-item').forEach(n=>n.addEventListener('click',()=>show(n.dataset.page)));
+function closeSidebar(){$('#sidebar').classList.remove('open');$('#scrim').classList.remove('show')}
+$('#mtoggle').addEventListener('click',()=>{$('#sidebar').classList.toggle('open');$('#scrim').classList.toggle('show')});
+$('#scrim').addEventListener('click',closeSidebar);
+pagesEl.addEventListener('click',e=>{const go=e.target.closest('[data-go]');if(go){const d=go.dataset.done;if(d){progress[d]=true;saveProg();updateProg()}show(go.dataset.go);}});
+
+function mountQuiz(card){
+  const data=JSON.parse(card.dataset.quiz);card.removeAttribute('data-quiz');
+  const L=['A','B','C','D','E'];
+  card.innerHTML=`<h3 style="font-size:1.05rem">${data.q}</h3><div class="qopts">${data.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}"><span class="mk">${L[i]}</span>${o.t}</button>`).join('')}</div><div class="explain"></div>`;
+  let answered=false;const exp=$('.explain',card);
+  $$('.quiz-opt',card).forEach(btn=>btn.addEventListener('click',()=>{
+    if(answered)return;answered=true;const i=+btn.dataset.i,ok=i===data.correct;
+    btn.classList.add(ok?'correct':'wrong');if(!ok)$$('.quiz-opt',card)[data.correct].classList.add('correct');
+    exp.className='explain show '+(ok?'ok':'no');
+    exp.innerHTML=(ok?'<b>✓ Tepat.</b> ':'<b>✗ Belum tepat.</b> ')+`<div class="opt-why">${data.opts[i].why}</div>`+(!ok?`<div class="opt-why" style="margin-top:8px"><b>Jawaban benar (${L[data.correct]}):</b> ${data.opts[data.correct].why}</div>`:'');
+    if(card._cb)card._cb(ok);
+  }));
+}
+
+function heroAnim(){
+  const c=$('#heroCanvas');if(!c)return;const x=c.getContext('2d');
+  let W,H;function rs(){W=c.width=c.offsetWidth*2;H=c.height=c.offsetHeight*2}rs();
+  if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const N=20,nodes=[],edges=[];
+  for(let i=0;i<N;i++)nodes.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3});
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(Math.random()<.13)edges.push([i,j,Math.random()]);
+  let t=0;
+  function loop(){t+=.012;x.clearRect(0,0,W,H);
+    nodes.forEach(n=>{n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>W)n.vx*=-1;if(n.y<0||n.y>H)n.vy*=-1});
+    edges.forEach(([a,b,ph])=>{const A=nodes[a],B=nodes[b];x.strokeStyle='rgba(255,255,255,.12)';x.lineWidth=2;x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke();
+      const p=(Math.sin(t+ph*6)+1)/2,px=A.x+(B.x-A.x)*p,py=A.y+(B.y-A.y)*p;x.fillStyle='rgba(255,200,140,.9)';x.beginPath();x.arc(px,py,3,0,7);x.fill();});
+    nodes.forEach(n=>{x.fillStyle='rgba(255,255,255,.65)';x.beginPath();x.arc(n.x,n.y,4,0,7);x.fill()});
+    requestAnimationFrame(loop);}
+  loop();window.addEventListener('resize',rs);
+}
+
+/* ---------------- K09 ---------------- */
+const NB={prior:{Yes:9,No:5},Outlook:{Sunny:{Yes:2,No:3},Overcast:{Yes:4,No:0},Rainy:{Yes:3,No:2}},Temperature:{Hot:{Yes:2,No:2},Mild:{Yes:4,No:2},Cool:{Yes:3,No:1}},Humidity:{High:{Yes:3,No:4},Normal:{Yes:6,No:1}},Windy:{'False':{Yes:6,No:2},'True':{Yes:3,No:3}}};
+function initK09(){
+  const tbl=$('#nbLikeTable');let rows='<thead><tr><th>Atribut</th><th>Nilai</th><th>P(·|Yes)</th><th>P(·|No)</th></tr></thead><tbody>';
+  ['Outlook','Temperature','Humidity','Windy'].forEach(a=>{Object.keys(NB[a]).forEach((v,k)=>{rows+=`<tr><td>${k===0?'<b>'+a+'</b>':''}</td><td>${v}</td><td class="yes">${NB[a][v].Yes}/9</td><td class="no">${NB[a][v].No}/5</td></tr>`;});});
+  rows+=`<tr style="background:var(--amber-tint)"><td><b>Prior</b></td><td>P(kelas)</td><td class="yes">9/14</td><td class="no">5/14</td></tr></tbody>`;tbl.innerHTML=rows;
+  $('#nbRun').addEventListener('click',()=>{
+    const o=$('#nbOutlook').value,t=$('#nbTemp').value,h=$('#nbHum').value,w=$('#nbWind').value;
+    const calc=cls=>{const tot=NB.prior[cls],py=tot/14;const lo=NB.Outlook[o][cls]/tot,lt=NB.Temperature[t][cls]/tot,lh=NB.Humidity[h][cls]/tot,lw=NB.Windy[w][cls]/tot;
+      return{p:py*lo*lt*lh*lw,parts:[`${tot}/14`,`${NB.Outlook[o][cls]}/${tot}`,`${NB.Temperature[t][cls]}/${tot}`,`${NB.Humidity[h][cls]}/${tot}`,`${NB.Windy[w][cls]}/${tot}`]};};
+    const Y=calc('Yes'),No=calc('No'),sum=Y.p+No.p,pY=sum?Y.p/sum:.5,pN=sum?No.p/sum:.5,verdict=pY>=pN?'Yes':'No';
+    $('#nbResult').innerHTML=`<div class="mono" style="font-size:.78rem;background:var(--indigo-tint2);border-radius:12px;padding:14px;line-height:1.7"><span style="color:var(--teal);font-weight:700">P(Yes|X)</span> ∝ ${Y.parts.join(' × ')} = <b>${Y.p.toExponential(2)}</b><br><span style="color:var(--rose);font-weight:700">P(No|X)</span> ∝ ${No.parts.join(' × ')} = <b>${No.p.toExponential(2)}</b></div>
+      <div class="barrow"><span class="lbl">Yes</span><div class="track"><div class="b" style="width:${(pY*100).toFixed(1)}%;background:var(--teal)">${(pY*100).toFixed(1)}%</div></div></div>
+      <div class="barrow"><span class="lbl">No</span><div class="track"><div class="b" style="width:${(pN*100).toFixed(1)}%;background:var(--rose)">${(pN*100).toFixed(1)}%</div></div></div>
+      <div class="note ${verdict==='Yes'?'good':'pit'}" style="margin-top:14px"><span class="ic">${verdict==='Yes'?'⛳':'🚫'}</span><div><b>Keputusan: ${verdict==='Yes'?'MAIN GOLF':'TIDAK MAIN'}</b> — kelas <b>${verdict}</b> punya posterior tertinggi (${((verdict==='Yes'?pY:pN)*100).toFixed(1)}%) setelah dinormalisasi.</div></div>`;
+    $$('#nbResult .b').forEach(b=>{const wd=b.style.width;b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=wd))});
+  });
+  $('#nbOutlook').value='Sunny';$('#nbTemp').value='Cool';$('#nbHum').value='High';$('#nbWind').value='True';$('#nbRun').click();
+  const sm=()=>{const a=+$('#smAlpha').value;$('#smAlphaV').textContent=a;const v=(0+a)/(5+a*3);
+    $('#smOut').innerHTML=`Tanpa smoothing: P(Overcast|No) = 0/5 = <b>0</b> → seluruh perkalian jadi 0.<br>Dengan α=${a}: P(Overcast|No) = (0+${a})/(5+${a}×3) = <b>${v.toFixed(3)}</b> ${a===0?'(masih nol — naikkan α)':'✓ tidak lagi nol'}`;};
+  $('#smAlpha').addEventListener('input',sm);sm();
+}
+
+/* ---------------- K11 ---------------- */
+const BN_CPT={Cloudy:{title:'P(Cloudy)',head:['','P(C=true)'],rows:[['—','0.50']]},Sprinkler:{title:'P(Sprinkler | Cloudy)',head:['Cloudy','P(S=true)'],rows:[['true','0.10'],['false','0.50']]},Rain:{title:'P(Rain | Cloudy)',head:['Cloudy','P(R=true)'],rows:[['true','0.80'],['false','0.20']]},WetGrass:{title:'P(WetGrass | Rain, Sprinkler)',head:['Rain','Sprinkler','P(W=true)'],rows:[['true','true','0.95'],['true','false','0.90'],['false','true','0.90'],['false','false','0.10']]}};
+function enumerate(ev){const pR=0.4,pS=0.2,Wt={'1,1':0.95,'1,0':0.90,'0,1':0.90,'0,0':0.10};let num=0,den=0;
+  for(const R of[0,1])for(const S of[0,1])for(const Wv of[0,1]){if(ev.W!=='na'&&Wv!==+ev.W)continue;if(ev.S!=='na'&&S!==+ev.S)continue;
+    const pw=Wt[R+','+S],pr=(R?pR:1-pR)*(S?pS:1-pS)*(Wv?pw:1-pw);den+=pr;if(R===1)num+=pr;}return den?num/den:0;}
+function initK11(){
+  const g=$('#bnGraph'),nodes={Cloudy:[260,42],Sprinkler:[140,140],Rain:[380,140],WetGrass:[260,238]},edges=[['Cloudy','Sprinkler'],['Cloudy','Rain'],['Sprinkler','WetGrass'],['Rain','WetGrass']];
+  let svg='<defs><marker id="bnar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#5B4FE8"/></marker></defs>';
+  edges.forEach(([a,b])=>{const[x1,y1]=nodes[a],[x2,y2]=nodes[b],dx=x2-x1,dy=y2-y1,Ln=Math.hypot(dx,dy),ux=dx/Ln,uy=dy/Ln;svg+=`<line x1="${x1+ux*30}" y1="${y1+uy*30}" x2="${x2-ux*34}" y2="${y2-uy*34}" stroke="#5B4FE8" stroke-width="2" marker-end="url(#bnar)" opacity=".6"/>`;});
+  Object.entries(nodes).forEach(([k,[x,y]])=>{svg+=`<g class="bn-node" data-node="${k}"><circle cx="${x}" cy="${y}" r="30" fill="#fff" stroke="#5B4FE8" stroke-width="2"/><text x="${x}" y="${y-1}" text-anchor="middle" font-size="11" font-weight="700" fill="#3A2FB0" font-family="Sora">${k.replace('Grass','')}</text><text x="${x}" y="${y+12}" text-anchor="middle" font-size="8" fill="#8C8CA6">klik</text></g>`;});
+  g.innerHTML=svg;
+  function showCPT(node){const c=BN_CPT[node];$('#bnCPT').innerHTML=`<div class="note idea"><span class="ic">📊</span><div style="flex:1"><b>${c.title}</b><table class="dt" style="margin-top:8px"><thead><tr>${c.head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map((v,i)=>`<td${i===r.length-1?' class="yes"':''}>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;}
+  $$('.bn-node',g).forEach(n=>n.addEventListener('click',()=>showCPT(n.dataset.node)));showCPT('WetGrass');
+  function ea(){const W=$('#eaWet').value,S=$('#eaSpr').value,p=enumerate({W,S});
+    $('#eaResult').innerHTML=`<div class="barrow"><span class="lbl">prior</span><div class="track"><div class="b" style="width:40%;background:var(--ink-faint)">40%</div></div></div><div class="barrow"><span class="lbl">P(Rain)</span><div class="track"><div class="b" style="width:${(p*100).toFixed(1)}%;background:var(--indigo)">${(p*100).toFixed(1)}%</div></div></div>`;
+    let m;if(W==='1'&&S==='na')m=`Rumput basah → P(hujan) <b>naik</b> dari 40% ke ${(p*100).toFixed(0)}%. Hujan jadi penjelasan masuk akal.`;
+    else if(W==='1'&&S==='1')m=`<b>Explaining away!</b> Rumput basah <i>dan</i> sprinkler menyala → P(hujan) <b>turun</b> ke ${(p*100).toFixed(0)}%. Sprinkler sudah menjelaskan rumput basah, jadi hujan tak lagi diperlukan untuk menjelaskannya.`;
+    else if(W==='1'&&S==='0')m=`Rumput basah tapi sprinkler mati → hujan jadi satu-satunya penjelasan, P(hujan) melonjak ke ${(p*100).toFixed(0)}%.`;
+    else if(W==='na')m=`Tanpa bukti, P(hujan) tetap di prior ${(p*100).toFixed(0)}%. Tahu sprinkler saja tak mengubah keyakinan soal hujan — keduanya bebas sebelum efek diamati.`;
+    else m=`Rumput kering → P(hujan) turun jadi ${(p*100).toFixed(0)}%, karena hujan biasanya membasahi rumput.`;
+    $('#eaMsg').innerHTML=m;$$('#eaResult .b').forEach(b=>{const wd=b.style.width;b.style.width='0';requestAnimationFrame(()=>requestAnimationFrame(()=>b.style.width=wd))});}
+  $('#eaWet').addEventListener('change',ea);$('#eaSpr').addEventListener('change',ea);ea();
+  const EX=[
+    {tag:'Mudah',c:'teal',t:'Latihan 1 — Bayes Rule sederhana',q:'Rain → WetGrass. P(R)=0.4, P(W|R)=0.9, P(W|¬R)=0.2. Rumput basah, hitung P(R|W).',sol:'<div class="step"><h4>1. P(W) lewat total probability</h4><p>P(W)=(0.9)(0.4)+(0.2)(0.6)=0.36+0.12=<b>0.48</b></p></div><div class="step"><h4>2. Bayes Rule</h4><p>P(R|W)=0.36/0.48=<b>0.75</b></p></div><div class="note good"><span class="ic">✓</span><div>Bukti menaikkan keyakinan 0.40 → <b>0.75</b>.</div></div>'},
+    {tag:'Menengah',c:'indigo',t:'Latihan 2 — Causal inference',q:'S,R → W. P(R)=0.4, P(W|R,S)=0.95, P(W|¬R,S)=0.90. Sprinkler menyala, hujan tak diketahui. Hitung P(W|S).',sol:'<div class="step"><h4>Marginalisasi atas R</h4><p>P(W|S)=(0.95)(0.4)+(0.90)(0.6)=0.38+0.54=<b>0.92</b></p></div><div class="note good"><span class="ic">✓</span><div>Variabel tersembunyi dijumlahkan atas semua nilainya. P(W|S)=<b>0.92</b>.</div></div>'},
+    {tag:'Menengah-Sulit',c:'amber',t:'Latihan 3 — Diagnostic inference',q:'S,R → W. P(S)=0.2, P(R)=0.4. P(W|R,S)=0.95, P(W|R,¬S)=0.90, P(W|¬R,S)=0.90, P(W|¬R,¬S)=0.10. Rumput basah, hitung P(S|W).',sol:'<div class="step"><h4>1. Bayes Rule</h4><p>P(S|W)=P(W|S)P(S)/P(W). P(W|S)=0.92 (Latihan 2).</p></div><div class="step"><h4>2. P(W) (marginalisasi S & R)</h4><p>=(0.95)(0.4)(0.2)+(0.90)(0.4)(0.8)+(0.90)(0.6)(0.2)+(0.10)(0.6)(0.8)=0.076+0.288+0.108+0.048=<b>0.52</b></p></div><div class="step"><h4>3. Gabungkan</h4><p>P(S|W)=(0.92)(0.2)/0.52≈<b>0.35</b></p></div><div class="note good"><span class="ic">✓</span><div>Collider: mengamati W membuat S & R dependen. P(S|W)≈<b>0.35</b>.</div></div>'},
+    {tag:'Sulit',c:'rose',t:'Latihan 4 — Mixed inference (Cloudy)',q:'Cloudy → S,R → W. P(C)=0.5, P(S|C)=0.1, P(R|C)=0.8. CPT W seperti Latihan 3. Hitung P(W|C).',sol:'<div class="step"><h4>Marginalisasi S & R</h4><p>P(S|C)=0.1, P(¬S|C)=0.9, P(R|C)=0.8, P(¬R|C)=0.2</p></div><div class="step"><h4>Jumlahkan semua kombinasi</h4><p>=(0.95)(0.8)(0.1)+(0.90)(0.8)(0.9)+(0.90)(0.2)(0.1)+(0.10)(0.2)(0.9)=0.076+0.648+0.018+0.018=<b>0.76</b></p></div><div class="note good"><span class="ic">✓</span><div>Mendung → hujan kemungkinan besar → rumput cenderung basah. P(W|C)=<b>0.76</b>.</div></div>'}
+  ];
+  $('#bnExercises').innerHTML=EX.map((e,i)=>`<div class="card reveal" id="ex${i}"><span class="tag" style="background:var(--${e.c}-tint)">${e.tag}</span><h3 style="font-size:1.05rem;margin-top:8px">${e.t}</h3><p style="margin-top:6px">${e.q}</p><button class="btn ghost sm reveal-tg" style="margin-top:12px">Lihat pembahasan ↓</button><div class="reveal-body" style="margin-top:14px">${e.sol}</div></div>`).join('');
+  $$('#bnExercises .reveal-tg').forEach((b,i)=>b.addEventListener('click',()=>{const r=$('#ex'+i);r.classList.toggle('open');b.textContent=r.classList.contains('open')?'Sembunyikan ↑':'Lihat pembahasan ↓';}));
+}
+
+/* ---------------- K12 ---------------- */
+const WEATHER=[['Sunny','Hot','High','False','No'],['Sunny','Hot','High','True','No'],['Overcast','Hot','High','False','Yes'],['Rainy','Mild','High','False','Yes'],['Rainy','Cool','Normal','False','Yes'],['Rainy','Cool','Normal','True','No'],['Overcast','Cool','Normal','True','Yes'],['Sunny','Mild','High','False','No'],['Sunny','Cool','Normal','False','Yes'],['Rainy','Mild','Normal','False','Yes'],['Sunny','Mild','Normal','True','Yes'],['Overcast','Mild','High','True','Yes'],['Overcast','Hot','Normal','False','Yes'],['Rainy','Mild','High','True','No']];
+const ATTR={Outlook:0,Temperature:1,Humidity:2,Windy:3};
+function entropy(y,n){const t=y+n;if(t===0||y===0||n===0)return 0;const p=y/t,q=n/t;return -(p*Math.log2(p)+q*Math.log2(q));}
+function initK12(){
+  $('#dtData').innerHTML='<thead><tr><th>Outlook</th><th>Temp</th><th>Humidity</th><th>Windy</th><th>Play?</th></tr></thead><tbody>'+WEATHER.map(r=>`<tr>${r.slice(0,4).map(c=>`<td>${c}</td>`).join('')}<td class="${r[4]==='Yes'?'yes':'no'}">${r[4]}</td></tr>`).join('')+'</tbody>';
+  const ec=$('#enCanvas'),ex=ec.getContext('2d');
+  function drawEnt(){const y=+$('#enYes').value,n=8-y;$('#enYesV').textContent=`${y} dari 8`;const H=entropy(y,n);ex.clearRect(0,0,600,160);
+    const bw=560,bx=20,by=20,bh=34;ex.fillStyle='#10B5A0';ex.fillRect(bx,by,bw*y/8,bh);ex.fillStyle='#E2467C';ex.fillRect(bx+bw*y/8,by,bw*n/8,bh);
+    ex.fillStyle='#fff';ex.font='600 14px Inter';ex.textBaseline='middle';if(y>0){ex.textAlign='left';ex.fillText(y+' Yes',bx+8,by+bh/2)}if(n>0){ex.textAlign='right';ex.fillText(n+' No',bx+bw-8,by+bh/2)}
+    ex.fillStyle='#54546F';ex.font='600 13px Inter';ex.textAlign='left';ex.fillText('Entropy',bx,90);ex.fillStyle='#F0F1F8';ex.fillRect(bx,100,bw,18);
+    const gr=ex.createLinearGradient(bx,0,bx+bw,0);gr.addColorStop(0,'#5B4FE8');gr.addColorStop(1,'#FF6B4A');ex.fillStyle=gr;ex.fillRect(bx,100,bw*H,18);
+    ex.fillStyle='#16162E';ex.font='600 12px JetBrains Mono';ex.fillText(H.toFixed(3)+' bit',Math.min(bx+bw*H+8,bx+bw-60),109);
+    const lbl=H<0.15?'sangat murni':H>0.97?'maksimal kacau (50:50)':'campuran';
+    $('#enOut').innerHTML=`Entropy(${y},${n}) = −${y?(y/8).toFixed(2):'0'} log₂ ${y?(y/8).toFixed(2):'0'} − ${n?(n/8).toFixed(2):'0'} log₂ ${n?(n/8).toFixed(2):'0'} = <b>${H.toFixed(3)} bit</b> <span style="color:var(--ink-faint)">(${lbl})</span>`;}
+  $('#enYes').addEventListener('input',drawEnt);drawEnt();
+  const base=entropy(9,5);
+  function gainOf(a){const idx=ATTR[a],groups={};WEATHER.forEach(r=>{const v=r[idx];groups[v]=groups[v]||{Yes:0,No:0};groups[v][r[4]]++;});let rem=0,detail=[];Object.entries(groups).forEach(([v,c])=>{const n=c.Yes+c.No,e=entropy(c.Yes,c.No);rem+=n/14*e;detail.push({v,yes:c.Yes,no:c.No,n,e});});return{gain:base-rem,rem,detail};}
+  const allG={};Object.keys(ATTR).forEach(a=>allG[a]=gainOf(a).gain);
+  function showIG(attr){const{gain,rem,detail}=gainOf(attr);$$('#igButtons .btn').forEach(b=>b.className='btn sm '+(b.dataset.attr===attr?'pri':'ghost'));
+    $('#igOut').innerHTML=`<div class="mono" style="font-size:.78rem;background:var(--indigo-tint2);border-radius:12px;padding:14px;line-height:1.8">Entropy awal = 0.940 bit<br>${detail.map(d=>`&nbsp;&nbsp;${attr}=${d.v}: ${d.yes}Y/${d.no}N → E=${d.e.toFixed(3)} × ${d.n}/14`).join('<br>')}<br>Sisa entropy = <b>${rem.toFixed(3)}</b><br><span style="color:var(--indigo);font-weight:700">Gain(${attr}) = 0.940 − ${rem.toFixed(3)} = ${gain.toFixed(3)} bit</span></div>`;
+    const max=Math.max(...Object.values(allG));
+    $('#igBars').innerHTML='<p style="font-size:.85rem;margin-bottom:6px;color:var(--ink-faint)">Perbandingan gain semua atribut:</p>'+Object.entries(allG).sort((a,b)=>b[1]-a[1]).map(([a,gv])=>`<div class="barrow"><span class="lbl" style="width:96px;font-size:.82rem">${a}</span><div class="track"><div class="b" style="width:${(gv/max*100).toFixed(0)}%;background:${a===attr?'var(--indigo)':a==='Outlook'?'var(--teal)':'var(--ink-faint)'}">${gv.toFixed(3)}</div></div></div>`).join('')+`<div class="note good" style="margin-top:10px"><span class="ic">🏆</span><div><b>Outlook menang</b> (gain 0.247) → akar pohon. Cabang Overcast langsung murni (4 Yes, 0 No).</div></div>`;}
+  $$('#igButtons .btn').forEach(b=>b.addEventListener('click',()=>showIG(b.dataset.attr)));showIG('Outlook');
+  const t=$('#dtTree');const box=(x,y,txt)=>`<g><rect x="${x-38}" y="${y-16}" width="76" height="32" rx="9" fill="#EEECFD" stroke="#5B4FE8" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="700" fill="#3A2FB0" font-family="Sora">${txt}</text></g>`;
+  const leaf=(x,y,txt,yes)=>`<g><rect x="${x-26}" y="${y-15}" width="52" height="30" rx="15" fill="${yes?'#DFF6F2':'#FCE7EF'}" stroke="${yes?'#10B5A0':'#E2467C'}" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="700" fill="${yes?'#0a7363':'#9c1b4d'}">${txt}</text></g>`;
+  const line=(x1,y1,x2,y2,l)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#C9CBDD" stroke-width="2"/><text x="${(x1+x2)/2}" y="${(y1+y2)/2-3}" text-anchor="middle" font-size="9" fill="#8C8CA6" font-weight="600" font-family="JetBrains Mono">${l}</text>`;
+  t.innerHTML=line(280,46,90,116,'Sunny')+line(280,46,280,116,'Overcast')+line(280,46,470,116,'Rainy')+box(280,42,'Outlook')+line(90,130,40,210,'High')+line(90,130,150,210,'Normal')+box(90,130,'Humidity')+leaf(40,234,'No',false)+leaf(150,234,'Yes',true)+leaf(280,130,'Yes',true)+line(470,130,420,210,'True')+line(470,130,530,210,'False')+box(470,130,'Windy')+leaf(420,234,'No',false)+leaf(530,234,'Yes',true);
+}
+
+/* ---------------- K13 ---------------- */
+const sig=z=>1/(1+Math.exp(-z));
+function initK13(){
+  $('#neuronSvg').innerHTML=`<defs><marker id="nar" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#54546F"/></marker></defs><circle cx="60" cy="60" r="20" fill="#DFF6F2" stroke="#10B5A0" stroke-width="2"/><text x="60" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#0a7363">a₁</text><circle cx="60" cy="160" r="20" fill="#DFF6F2" stroke="#10B5A0" stroke-width="2"/><text x="60" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#0a7363">a₂</text><line x1="82" y1="64" x2="238" y2="104" stroke="#54546F" stroke-width="2" marker-end="url(#nar)"/><text x="150" y="78" font-size="11" font-weight="700" fill="#5B4FE8" font-family="JetBrains Mono">w₁</text><line x1="82" y1="156" x2="238" y2="116" stroke="#54546F" stroke-width="2" marker-end="url(#nar)"/><text x="150" y="150" font-size="11" font-weight="700" fill="#5B4FE8" font-family="JetBrains Mono">w₂</text><circle cx="270" cy="110" r="34" fill="#EEECFD" stroke="#5B4FE8" stroke-width="2.5"/><text x="270" y="106" text-anchor="middle" font-size="12" fill="#3A2FB0" font-weight="700">Σ + b</text><text x="270" y="124" text-anchor="middle" font-size="11" fill="#5B4FE8">σ(z)</text><line x1="304" y1="110" x2="400" y2="110" stroke="#54546F" stroke-width="2" marker-end="url(#nar)"/><circle cx="440" cy="110" r="24" fill="#FFEDE8" stroke="#FF6B4A" stroke-width="2"/><text x="440" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#c43e22">out</text>`;
+  let curAct='sigmoid';const ac=$('#actCanvas'),ax=ac.getContext('2d');
+  const fns={sigmoid:{f:sig,r:[0,1]},tanh:{f:Math.tanh,r:[-1,1]},relu:{f:z=>Math.max(0,z),r:[0,6]}};
+  function drawAct(){const{f,r}=fns[curAct],W=600,H=260,pad=30;ax.clearRect(0,0,W,H);
+    const x2px=z=>pad+(z+6)/12*(W-2*pad),y2px=y=>H-pad-(y-r[0])/(r[1]-r[0])*(H-2*pad);
+    ax.strokeStyle='#F0F1F8';ax.lineWidth=1;for(let z=-6;z<=6;z+=2){ax.beginPath();ax.moveTo(x2px(z),pad);ax.lineTo(x2px(z),H-pad);ax.stroke();}
+    ax.strokeStyle='#D5D7E5';ax.beginPath();ax.moveTo(x2px(0),pad);ax.lineTo(x2px(0),H-pad);ax.stroke();if(r[0]<0){ax.beginPath();ax.moveTo(pad,y2px(0));ax.lineTo(W-pad,y2px(0));ax.stroke();}
+    ax.strokeStyle='#5B4FE8';ax.lineWidth=3;ax.beginPath();for(let i=0;i<=240;i++){const z=-6+i/240*12,px=x2px(z),py=y2px(f(z));i?ax.lineTo(px,py):ax.moveTo(px,py);}ax.stroke();
+    const z=+$('#actZ').value,y=f(z);ax.fillStyle='#FF6B4A';ax.beginPath();ax.arc(x2px(z),y2px(y),6,0,7);ax.fill();
+    ax.strokeStyle='rgba(255,107,74,.4)';ax.setLineDash([4,4]);ax.beginPath();ax.moveTo(x2px(z),H-pad);ax.lineTo(x2px(z),y2px(y));ax.stroke();ax.setLineDash([]);
+    $('#actZV').textContent=z.toFixed(1);$('#actOut').textContent=`${curAct}(${z.toFixed(1)}) = ${y.toFixed(3)}`;}
+  $$('#actBtns .btn').forEach(b=>b.addEventListener('click',()=>{curAct=b.dataset.act;$$('#actBtns .btn').forEach(x=>x.className='btn sm '+(x.dataset.act===curAct?'pri':'ghost'));drawAct();}));
+  $('#actZ').addEventListener('input',drawAct);drawAct();
+  const W1=[[0.5,0.4],[0.3,0.6]],b1=[0.1,0.0],W2=[0.7,0.5],b2=0.1,fs=$('#fpSvg');
+  function fp(){const x1=+$('#fpx1').value,x2=+$('#fpx2').value;$('#fpx1v').textContent=x1.toFixed(1);$('#fpx2v').textContent=x2.toFixed(1);
+    const z1=[W1[0][0]*x1+W1[0][1]*x2+b1[0],W1[1][0]*x1+W1[1][1]*x2+b1[1]],a1=z1.map(sig),z2=W2[0]*a1[0]+W2[1]*a1[1]+b2,y=sig(z2);
+    const col=v=>`rgba(91,79,232,${0.15+Math.max(0,Math.min(1,v))*0.75})`;
+    const node=(x,yy,val,r,lbl,raw)=>`<circle cx="${x}" cy="${yy}" r="${r}" fill="${raw?'#DFF6F2':col(val)}" stroke="${raw?'#10B5A0':'#5B4FE8'}" stroke-width="2"/><text x="${x}" y="${yy-2}" text-anchor="middle" font-size="10" font-weight="700" fill="${raw?'#0a7363':(val>0.5?'#fff':'#3A2FB0')}">${lbl}</text><text x="${x}" y="${yy+11}" text-anchor="middle" font-size="9" font-family="JetBrains Mono" fill="${raw?'#0a7363':(val>0.5?'#fff':'#3A2FB0')}">${val.toFixed(2)}</text>`;
+    const edge=(a,b,c,d,w)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#5B4FE8" stroke-width="${0.8+Math.abs(w)*2.4}" opacity="${0.25+Math.abs(w)*0.4}"/>`;
+    const IX=70,HX=290,OX=500,iy=[80,180],hy=[80,180],oy=130;
+    let st=edge(IX,iy[0],HX,hy[0],W1[0][0])+edge(IX,iy[0],HX,hy[1],W1[1][0])+edge(IX,iy[1],HX,hy[0],W1[0][1])+edge(IX,iy[1],HX,hy[1],W1[1][1])+edge(HX,hy[0],OX,oy,W2[0])+edge(HX,hy[1],OX,oy,W2[1])+node(IX,iy[0],x1,24,'x₁',true)+node(IX,iy[1],x2,24,'x₂',true)+node(HX,hy[0],a1[0],28,'h₁',false)+node(HX,hy[1],a1[1],28,'h₂',false)+node(OX,oy,y,30,'ŷ',false)+`<text x="70" y="40" text-anchor="middle" font-size="10" fill="#8C8CA6" font-weight="700">INPUT</text><text x="290" y="40" text-anchor="middle" font-size="10" fill="#8C8CA6" font-weight="700">HIDDEN</text><text x="500" y="40" text-anchor="middle" font-size="10" fill="#8C8CA6" font-weight="700">OUTPUT</text>`;
+    fs.innerHTML=st;
+    $('#fpMath').innerHTML=`z₁ = 0.5·${x1.toFixed(1)} + 0.4·${x2.toFixed(1)} + 0.1 = ${z1[0].toFixed(3)} → h₁ = σ = <b>${a1[0].toFixed(3)}</b><br>z₂ = 0.3·${x1.toFixed(1)} + 0.6·${x2.toFixed(1)} + 0.0 = ${z1[1].toFixed(3)} → h₂ = σ = <b>${a1[1].toFixed(3)}</b><br>z = 0.7·${a1[0].toFixed(2)} + 0.5·${a1[1].toFixed(2)} + 0.1 = ${z2.toFixed(3)} → <span style="color:var(--coral);font-weight:700">ŷ = σ(${z2.toFixed(2)}) = ${y.toFixed(3)}</span>`;}
+  $('#fpx1').addEventListener('input',fp);$('#fpx2').addEventListener('input',fp);fp();
+  const gc=$('#gdCanvas'),gx=gc.getContext('2d'),Lf=w=>0.6*(w-3)*(w-3)+1.2,dLf=w=>1.2*(w-3);let gw=0.2,gAnim=null;
+  function drawGD(){const W=600,H=240,pad=34;gx.clearRect(0,0,W,H);const wmin=-1,wmax=7,x2px=w=>pad+(w-wmin)/(wmax-wmin)*(W-2*pad);
+    const vals=[];for(let i=0;i<=240;i++)vals.push(Lf(wmin+i/240*(wmax-wmin)));const lmax=Math.max(...vals),lmin=Math.min(...vals),y2px=l=>H-pad-(l-lmin)/(lmax-lmin)*(H-2*pad);
+    gx.strokeStyle='#5B4FE8';gx.lineWidth=3;gx.beginPath();for(let i=0;i<=240;i++){const w=wmin+i/240*(wmax-wmin),px=x2px(w),py=y2px(Lf(w));i?gx.lineTo(px,py):gx.moveTo(px,py)}gx.stroke();
+    gx.fillStyle='#10B5A0';gx.beginPath();gx.arc(x2px(3),y2px(Lf(3)),4,0,7);gx.fill();gx.fillStyle='#0a7363';gx.font='600 11px Inter';gx.textAlign='center';gx.fillText('minimum',x2px(3),y2px(Lf(3))+20);
+    gx.fillStyle='#FF6B4A';gx.beginPath();gx.arc(x2px(gw),y2px(Lf(gw)),9,0,7);gx.fill();gx.fillStyle='#fff';gx.beginPath();gx.arc(x2px(gw)-3,y2px(Lf(gw))-3,3,0,7);gx.fill();
+    gx.fillStyle='#54546F';gx.font='600 12px JetBrains Mono';gx.textAlign='left';gx.fillText(`w=${gw.toFixed(2)}  L=${Lf(gw).toFixed(2)}  ∂L/∂w=${dLf(gw).toFixed(2)}`,pad,20);}
+  function gdStep(){const lr=+$('#gdLr').value;gw=Math.max(-1,Math.min(7,gw-lr*dLf(gw)));drawGD()}
+  $('#gdStep').addEventListener('click',()=>{if(!gAnim)gdStep()});
+  $('#gdReset').addEventListener('click',()=>{if(gAnim){cancelAnimationFrame(gAnim);gAnim=null;$('#gdRun').textContent='Jalankan ▶'}gw=0.2;drawGD()});
+  $('#gdLr').addEventListener('input',()=>$('#gdLrV').textContent=(+$('#gdLr').value).toFixed(2));
+  $('#gdRun').addEventListener('click',()=>{if(gAnim){cancelAnimationFrame(gAnim);gAnim=null;$('#gdRun').textContent='Jalankan ▶';return}$('#gdRun').textContent='⏸ Jeda';let c=0;(function run(){gdStep();c++;if(Math.abs(dLf(gw))<0.01||c>120){cancelAnimationFrame(gAnim);gAnim=null;$('#gdRun').textContent='Jalankan ▶';return}gAnim=requestAnimationFrame(()=>setTimeout(run,90))})();});
+  drawGD();
+  (function(){const x=2,w=0.5,b=0.1,y=1,lr=0.1,z=w*x+b,yh=sig(z),L=0.5*(yh-y)**2,dLy=yh-y,dyz=yh*(1-yh),dLw=dLy*dyz*x,dLb=dLy*dyz,wn=w-lr*dLw,bn=b-lr*dLb;
+    const steps=[['Forward propagation',`z = wx+b = (0.5)(2)+0.1 = <b>${z.toFixed(2)}</b><br>ŷ = σ(${z.toFixed(2)}) = <b>${yh.toFixed(3)}</b>`],['Hitung loss',`L = ½(ŷ−y)² = ½(${yh.toFixed(3)}−1)² = <b>${L.toFixed(5)}</b>`],['Aturan rantai: ∂L/∂w',`∂L/∂ŷ = ŷ−y = ${dLy.toFixed(3)}<br>∂ŷ/∂z = ŷ(1−ŷ) = ${dyz.toFixed(4)}<br>∂z/∂w = x = 2<br>∂L/∂w = ${dLy.toFixed(3)} × ${dyz.toFixed(4)} × 2 = <b>${dLw.toFixed(5)}</b>`],['Gradien bias',`∂z/∂b = 1 → ∂L/∂b = <b>${dLb.toFixed(5)}</b>`],['Update (η=0.1)',`w ← 0.5 − 0.1·(${dLw.toFixed(4)}) = <b>${wn.toFixed(4)}</b><br>b ← 0.1 − 0.1·(${dLb.toFixed(4)}) = <b>${bn.toFixed(4)}</b><br><span style="color:var(--teal)">Gradien negatif → bobot naik → ŷ mendekati target 1.</span>`]];
+    $('#bpSteps').innerHTML=steps.map((s,i)=>`<div class="reveal" id="bp${i}"><button class="btn ghost sm reveal-tg" style="margin-bottom:6px">${i+1}. ${s[0]} ↓</button><div class="reveal-body mono" style="font-size:.82rem;background:var(--indigo-tint2);border-radius:10px;padding:12px;line-height:1.8;margin-bottom:8px">${s[1]}</div></div>`).join('');
+    $$('#bpSteps .reveal-tg').forEach((b,i)=>b.addEventListener('click',()=>$('#bp'+i).classList.toggle('open')));})();
+  const bc=$('#bpLoss'),bx=bc.getContext('2d');let tw=0.5,tb=0.1,losses=[];
+  function drawLoss(){bx.clearRect(0,0,600,120);const pad=10;if(losses.length<2){bx.fillStyle='#8C8CA6';bx.font='600 12px Inter';bx.textAlign='center';bx.fillText('Tekan "Latih 1 epoch" untuk melihat kurva loss menurun',300,60);return}
+    const lmax=Math.max(...losses),n=losses.length;bx.strokeStyle='#FF6B4A';bx.lineWidth=2.5;bx.beginPath();losses.forEach((l,i)=>{const px=pad+i/Math.max(n-1,1)*(600-2*pad),py=110-pad-l/(lmax||1)*(110-2*pad);i?bx.lineTo(px,py):bx.moveTo(px,py)});bx.stroke();
+    bx.fillStyle='#54546F';bx.font='600 11px JetBrains Mono';bx.textAlign='left';bx.fillText(`epoch ${n-1}  loss=${losses[n-1].toFixed(5)}`,pad,14);}
+  function trainStep(){const x=2,y=1,lr=0.1,z=tw*x+tb,yh=sig(z),L=0.5*(yh-y)**2,g=(yh-y)*yh*(1-yh);tw-=lr*g*x;tb-=lr*g;losses.push(L);$('#bpStatus').textContent=`w=${tw.toFixed(4)}  b=${tb.toFixed(4)}  ŷ=${sig(tw*x+tb).toFixed(4)} (target 1)`;drawLoss();}
+  $('#bpTrain').addEventListener('click',()=>{for(let i=0;i<5;i++)trainStep()});
+  $('#bpReset').addEventListener('click',()=>{tw=0.5;tb=0.1;losses=[];$('#bpStatus').textContent='';drawLoss()});drawLoss();
+}
+
+/* ---------------- QUIZ ---------------- */
+const QUIZ_BANK=[
+ {q:'Asumsi yang membuat Naïve Bayes "naif" adalah…',opts:[{t:'Semua kelas punya prior sama',why:'Prior tiap kelas bisa berbeda (9/14 vs 5/14).'},{t:'Semua fitur saling bebas bila kelas diketahui',why:'Independensi kondisional inilah yang menyederhanakan P(X₁…Xₙ|Y) jadi ∏P(Xᵢ|Y).'},{t:'Data harus berdistribusi normal',why:'Itu khusus Gaussian NB untuk fitur kontinu, bukan asumsi inti.'},{t:'Tidak boleh ada fitur kategorikal',why:'NB justru sangat umum untuk fitur kategorikal.'}],correct:1},
+ {q:'Laplace smoothing (α) menyelesaikan masalah…',opts:[{t:'Overfitting pada data besar',why:'Smoothing menangani frekuensi nol, bukan overfitting umum.'},{t:'Zero-frequency: probabilitas 0 yang membuat seluruh perkalian jadi 0',why:'Menambah α ke tiap hitungan memastikan tak ada likelihood nol.'},{t:'Kelas tidak seimbang',why:'Imbalance ditangani lewat prior/teknik lain.'},{t:'Fitur yang berkorelasi',why:'Korelasi adalah keterbatasan asumsi NB; smoothing tak mengatasinya.'}],correct:1},
+ {q:'Sebuah Bayesian Network harus berupa…',opts:[{t:'Graph berarah yang boleh ada siklus',why:'Siklus dilarang — X→Y→Z→X tidak boleh.'},{t:'Directed Acyclic Graph (DAG)',why:'Berarah & tanpa siklus, sehingga distribusi gabungan bisa difaktorkan lewat parent.'},{t:'Graph tak berarah',why:'Itu Markov Network; BN punya arah sebab-akibat.'},{t:'Pohon tanpa percabangan',why:'BN bisa struktur graf apa pun selama acyclic.'}],correct:1},
+ {q:'Pada collider A → B ← C, kapan A dan C menjadi dependen?',opts:[{t:'Selalu dependen',why:'Sebelum B diamati, A & C justru independen.'},{t:'Saat B (efek bersama) diamati/diketahui',why:'Mengamati efek bersama menciptakan ketergantungan antar sebab — dasar explaining away.'},{t:'Tidak pernah dependen',why:'Mereka jadi dependen begitu B diketahui.'},{t:'Hanya jika A menyebabkan C',why:'Pada collider A & C bukan saling menyebabkan; B adalah efek keduanya.'}],correct:1},
+ {q:'"Explaining away" terjadi ketika…',opts:[{t:'Dua efek berbagi satu sebab',why:'Itu struktur fork, bukan explaining away.'},{t:'Mengetahui satu sebab menurunkan keyakinan pada sebab lain dari efek yang sama',why:'Sprinkler menyala menjelaskan rumput basah, sehingga peluang hujan turun.'},{t:'Prior dan posterior sama',why:'Tidak berkaitan dengan explaining away.'},{t:'Semua variabel independen',why:'Justru sebaliknya — observasi menciptakan dependensi.'}],correct:1},
+ {q:'Untuk menghitung P(W|S) saat Rain tidak diketahui, kita…',opts:[{t:'Mengabaikan Rain sepenuhnya',why:'Mengabaikan bisa salah; variabel tersembunyi harus diperhitungkan.'},{t:'Marginalisasi: jumlahkan P(W|R,S)P(R) atas semua nilai R',why:'Variabel tak diketahui dijumlahkan atas semua kemungkinannya.'},{t:'Mengasumsikan Rain pasti benar',why:'Itu mengubah soal; kita tak tahu nilainya.'},{t:'Memakai Naïve Bayes',why:'Tidak relevan; ini inferensi pada BN.'}],correct:1},
+ {q:'Entropy sebuah node maksimum (=1 bit untuk 2 kelas) ketika…',opts:[{t:'Semua contoh satu kelas',why:'Itu entropy minimum (0) — paling murni.'},{t:'Komposisi 50:50 antar dua kelas',why:'Ketidakpastian tertinggi → entropy maksimum.'},{t:'Hanya ada satu contoh',why:'Jumlah contoh tak menentukan; komposisinya yang penting.'},{t:'Tidak ada contoh',why:'Node kosong didefinisikan entropy 0.'}],correct:1},
+ {q:'ID3 memilih atribut akar berdasarkan…',opts:[{t:'Jumlah nilai terbanyak',why:'Banyak nilai bisa menyesatkan; bukan kriteria ID3.'},{t:'Information gain tertinggi (paling mengurangi entropy)',why:'Outlook menang dengan gain 0.247 karena cabang Overcast murni.'},{t:'Urutan kolom di tabel',why:'Urutan tak relevan.'},{t:'Atribut dengan entropy tertinggi',why:'Justru kita ingin mengurangi entropy, bukan memaksimalkannya.'}],correct:1},
+ {q:'Tanpa fungsi aktivasi non-linear, neural network multilayer…',opts:[{t:'Tetap bisa belajar pola apa pun',why:'Tanpa non-linearitas kemampuannya terbatas.'},{t:'Setara dengan satu model linear saja',why:'Komposisi fungsi linear tetap linear; non-linearitas perlu untuk pola kompleks.'},{t:'Akan selalu overfitting',why:'Bukan soal overfitting, tapi keterbatasan ekspresif.'},{t:'Tidak bisa dilatih sama sekali',why:'Bisa dilatih, tapi cuma setara model linear.'}],correct:1},
+ {q:'Pada gradient descent, jika ∂L/∂w negatif, update w − η·(∂L/∂w) membuat w…',opts:[{t:'Turun',why:'−η·(negatif) bernilai positif, jadi w naik.'},{t:'Naik, menuju loss yang lebih kecil',why:'Gradien negatif berarti loss turun saat w naik; update menaikkan w.'},{t:'Tidak berubah',why:'Gradien ≠ 0 berarti w berubah.'},{t:'Menjadi nol',why:'Update menggeser w sedikit, bukan menolkannya.'}],correct:1},
+ {q:'Backpropagation pada dasarnya adalah penerapan…',opts:[{t:'Bayes Rule',why:'Itu probabilistik; backprop soal turunan.'},{t:'Aturan rantai (chain rule) untuk menghitung gradien tiap bobot',why:'Error ditelusuri balik lewat aturan rantai untuk menghitung kontribusi tiap parameter ke loss.'},{t:'Entropy & information gain',why:'Itu untuk decision tree.'},{t:'Marginalisasi',why:'Itu inferensi probabilistik, bukan backprop.'}],correct:1},
+ {q:'Cabang "Overcast" pada pohon cuaca langsung jadi daun "Yes" karena…',opts:[{t:'Kebetulan saja',why:'Bukan kebetulan; datanya murni.'},{t:'Semua 4 contoh Overcast berlabel Yes (entropy 0)',why:'Node murni → tak perlu split lagi → langsung daun.'},{t:'Overcast nilai pertama secara alfabet',why:'Urutan tak relevan.'},{t:'Information gain-nya negatif',why:'Gain tak pernah negatif; cabang ini murni.'}],correct:1}
+];
+let quizPool=[];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function initQuiz(){
+  quizPool=shuffle(QUIZ_BANK).slice(0,10);let correct=0,answered=0;
+  const upd=()=>$('#qScore').textContent=`${correct} / ${answered}`;
+  const list=$('#quizList');list.innerHTML='';
+  quizPool.forEach((q,idx)=>{const card=document.createElement('div');card.className='card';card.style.marginBottom='16px';
+    card.dataset.quiz=JSON.stringify(q);card._cb=ok=>{answered++;if(ok)correct++;upd()};
+    list.appendChild(card);mountQuiz(card);
+    card.insertAdjacentHTML('afterbegin',`<span class="tag" style="background:var(--indigo-tint);color:var(--indigo-deep);margin-bottom:8px;display:inline-block">Soal ${idx+1}</span>`);});
+  upd();$('#qShuffle').addEventListener('click',initQuiz);
+}
+
+/* ---------------- RECALL ---------------- */
+const RECALL=[
+ {q:'Tuliskan rumus Bayes Rule dan sebutkan nama tiap komponennya.',a:'P(H|E) = P(E|H)·P(H) / P(E). Komponen: P(H) = prior (keyakinan awal), P(E|H) = likelihood (kecocokan bukti bila H benar), P(H|E) = posterior (keyakinan baru), P(E) = evidence (penormalisasi).'},
+ {q:'Kenapa Naïve Bayes disebut "naif", dan kenapa ia tetap sering akurat?',a:'Naif karena mengasumsikan semua fitur saling bebas bila kelas diketahui — padahal sering berkorelasi. Tetap akurat karena kita hanya butuh URUTAN posterior antar kelas (mana terbesar), bukan nilai persisnya.'},
+ {q:'Apa beda struktur fork dan collider soal independensi?',a:'Fork (B→A, B→C): A & C dependen, tapi BEBAS bila B diketahui. Collider (A→B←C): A & C BEBAS, tapi DEPENDEN bila B (efek bersama) diketahui. Collider = dasar explaining away.'},
+ {q:'Jelaskan langkah menghitung P(W|S) ketika Rain tidak diketahui (marginalisasi).',a:'Karena R tersembunyi, jumlahkan atas semua nilainya: P(W|S) = P(W|R,S)·P(R) + P(W|¬R,S)·P(¬R). Contoh: (0.95)(0.4)+(0.90)(0.6)=0.92.'},
+ {q:'Tuliskan definisi entropy 2 kelas dan kapan maksimum/minimum.',a:'Entropy(S) = −p log₂p − q log₂q. Maksimum (1 bit) saat 50:50. Minimum (0) saat semua satu kelas.'},
+ {q:'Bagaimana ID3 memutuskan atribut akar pohon?',a:'Hitung Information Gain = Entropy(S) − Σ(|Sv|/|S|)·Entropy(Sv) tiap atribut, pilih gain tertinggi. Pada cuaca: Outlook menang (0.247) karena cabang Overcast murni.'},
+ {q:'Sebutkan rumus satu neuron dan kenapa aktivasi non-linear penting.',a:'z = Σ(aᵢwᵢ) + b, output = σ(z). Non-linearitas penting karena tanpanya, menumpuk berapa pun layer tetap setara satu model linear.'},
+ {q:'Tuliskan empat langkah backprop satu bobot (aturan rantai) & aturan update.',a:'∂L/∂w = (∂L/∂ŷ)·(∂ŷ/∂z)·(∂z/∂w) = (ŷ−y)·ŷ(1−ŷ)·x. Update: w_baru = w_lama − η·(∂L/∂w).'},
+ {q:'Fungsi learning rate η, dan risiko bila terlalu besar/kecil?',a:'η mengatur besar langkah update bobot. Terlalu besar → memantul/divergen. Terlalu kecil → konvergensi sangat lambat.'},
+ {q:'Sebutkan empat jenis inferensi pada Bayesian Network beserta arahnya.',a:'Diagnostic (efek→sebab, P(Rain|Wet)), Causal (sebab→efek, P(Wet|Sprinkler)), Intercausal/explaining away (P(Rain|Wet,Sprinkler)), Mixed (kombinasi bukti dengan variabel tersembunyi dimarginalisasi).'}
+];
+function initRecall(){
+  $('#recallList').innerHTML=RECALL.map((r,i)=>`<div class="card" style="margin-bottom:14px"><span class="tag" style="background:var(--indigo-tint);color:var(--indigo-deep)">Kartu ${i+1}</span><h3 style="font-size:1.02rem;margin-top:8px">${r.q}</h3><textarea id="ra${i}" placeholder="Tulis jawabanmu dari ingatan…" style="width:100%;margin-top:10px;min-height:80px;font-family:inherit;font-size:.92rem;padding:11px;border:1.5px solid var(--line);border-radius:10px;resize:vertical"></textarea><div style="margin-top:8px"><button class="btn ghost sm" data-rc="${i}">Tampilkan jawaban model</button></div><div class="reveal-body note good" id="rans${i}" style="margin-top:10px"><span class="ic">💡</span><div>${r.a}</div></div></div>`).join('');
+  $$('#recallList [data-rc]').forEach(b=>b.addEventListener('click',()=>{const i=b.dataset.rc,el=$('#rans'+i);el.style.display=el.style.display==='flex'?'none':'flex';b.textContent=el.style.display==='flex'?'Sembunyikan jawaban':'Tampilkan jawaban model';}));
+}
+
+/* ---------------- DISPATCH + BOOT ---------------- */
+function initPage(page){
+  $$('[data-quiz]').forEach(mountQuiz);
+  if(page==='home')heroAnim();
+  else if(page==='k09')initK09();
+  else if(page==='k11')initK11();
+  else if(page==='k12')initK12();
+  else if(page==='k13')initK13();
+  else if(page==='quiz')initQuiz();
+  else if(page==='recall')initRecall();
+}
+updateProg();
+show('home');
+</script>
+</body>
+</html>
