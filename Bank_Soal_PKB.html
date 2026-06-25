@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal PKB · Latihan & Pembahasan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F5F6FB;--card:#FFFFFF;--ink:#16162E;--ink-soft:#54546F;--ink-faint:#8C8CA6;
+  --line:#E6E8F2;--line-soft:#F0F1F8;
+  --indigo:#5B4FE8;--indigo-deep:#3A2FB0;--indigo-tint:#EEECFD;--indigo-tint2:#F6F5FE;
+  --coral:#FF6B4A;--coral-tint:#FFEDE8;--teal:#10B5A0;--teal-tint:#DFF6F2;
+  --amber:#F0A019;--amber-tint:#FDF1DB;--rose:#E2467C;--rose-tint:#FCE7EF;
+  --shadow:0 1px 2px rgba(22,22,46,.04),0 8px 28px rgba(22,22,46,.06);
+  --shadow-lg:0 24px 60px rgba(58,47,176,.14);--r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,.disp{font-family:'Sora',sans-serif;letter-spacing:-.02em;line-height:1.15}
+.mono{font-family:'JetBrains Mono',monospace}
+.app{display:flex;min-height:100vh}
+
+.sidebar{width:264px;flex-shrink:0;background:var(--card);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow-y:auto;padding:24px 18px;z-index:50}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 18px}
+.brand-mark{width:42px;height:42px;flex-shrink:0}
+.brand-txt b{font-family:'Sora';font-weight:800;font-size:1.05rem;display:block;letter-spacing:-.03em}
+.brand-txt span{font-size:.72rem;color:var(--ink-faint);font-weight:500}
+.nav-label{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-faint);padding:14px 10px 8px}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:none;padding:11px 12px;border-radius:12px;cursor:pointer;color:var(--ink-soft);font-size:.92rem;font-weight:600;font-family:inherit;transition:.18s}
+.nav-item:hover{background:var(--indigo-tint2);color:var(--ink)}
+.nav-item.active{background:var(--indigo);color:#fff;box-shadow:0 8px 20px rgba(91,79,232,.28)}
+.nav-item .dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:currentColor;opacity:.5}
+.nav-item.active .dot{opacity:1;background:#fff}
+.nav-num{margin-left:auto;font-size:.7rem;font-weight:700;opacity:.55;font-family:'JetBrains Mono'}
+.side-card{margin:16px 8px 6px;background:var(--indigo-tint2);border-radius:14px;padding:14px;font-size:.8rem;color:var(--ink-soft)}
+.side-card b{font-family:'Sora';font-weight:800;font-size:1.4rem;color:var(--indigo-deep);display:block}
+
+.main{flex:1;min-width:0}
+.topbar{display:none}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wrap{max-width:880px;margin:0 auto;padding:40px 40px 90px}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--indigo);background:var(--indigo-tint);padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.eyebrow.coral{color:var(--coral);background:var(--coral-tint)}
+.eyebrow.teal{color:var(--teal);background:var(--teal-tint)}
+.eyebrow.amber{color:#b8770a;background:var(--amber-tint)}
+.eyebrow.rose{color:var(--rose);background:var(--rose-tint)}
+h1.title{font-size:2.3rem;font-weight:800;margin-bottom:8px}
+.lede{font-size:1.04rem;color:var(--ink-soft);max-width:620px;margin-bottom:6px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.qcard{margin-bottom:16px}
+.qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:.03em}
+.b-mod{background:var(--indigo-tint);color:var(--indigo-deep)}
+.b-num{background:var(--ink);color:#fff;font-family:'JetBrains Mono';font-size:.7rem}
+.b-mudah{background:var(--teal-tint);color:#0a7363}
+.b-sedang{background:var(--amber-tint);color:#b8770a}
+.b-sulit{background:var(--rose-tint);color:#9c1b4d}
+.b-type{background:var(--line-soft);color:var(--ink-soft)}
+.qbody{font-size:1rem;font-weight:500}
+.qbody p+p{margin-top:8px}
+
+.given{background:var(--indigo-tint2);border:1px dashed #d7d3f7;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:.9rem}
+.given b{color:var(--indigo-deep)}
+
+.fml{font-family:'JetBrains Mono';background:var(--indigo-tint2);border-radius:10px;padding:10px 14px;font-size:.88rem;color:var(--indigo-deep);overflow-x:auto;margin:8px 0}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;margin:0 4px}
+.frac .top{border-bottom:1.5px solid currentColor;padding:0 5px 1px}
+.frac .bot{padding:1px 5px 0}
+
+.quiz-opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 15px;margin-top:9px;cursor:pointer;font-family:inherit;font-size:.92rem;color:var(--ink);transition:.15s;font-weight:500}
+.quiz-opt:hover{border-color:var(--indigo);background:var(--indigo-tint2)}
+.quiz-opt.correct{border-color:var(--teal);background:var(--teal-tint)}
+.quiz-opt.wrong{border-color:var(--rose);background:var(--rose-tint)}
+.quiz-opt .mk{font-weight:700;margin-right:8px;color:var(--ink-faint)}
+.explain{margin-top:12px;border-radius:12px;padding:14px 16px;font-size:.9rem;display:none}
+.explain.show{display:block;animation:fade .3s}
+.explain.ok{background:var(--teal-tint);color:#0a5d52}
+.explain.no{background:var(--rose-tint);color:#9c1b4d}
+.explain b{font-weight:700}
+.explain .opt-why{margin-top:6px;padding-left:14px;border-left:2px solid currentColor;opacity:.9}
+
+.calc-in{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.calc-in input{font-family:'JetBrains Mono';font-size:.9rem;padding:10px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:200px}
+.calc-in input:focus{outline:none;border-color:var(--indigo)}
+.sol{display:none;margin-top:14px;animation:fade .3s}
+.sol.show{display:block}
+.step{border-left:2px solid var(--line);padding:0 0 16px 20px;position:relative}
+.step:last-child{padding-bottom:0}
+.step::before{content:'';position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:var(--indigo);border:3px solid #fff;box-shadow:0 0 0 1px var(--indigo)}
+.step h4{font-size:.92rem;font-weight:700;margin-bottom:4px}
+.step p{font-size:.9rem;color:var(--ink-soft)}
+.ansbox{background:var(--teal-tint);border-radius:12px;padding:12px 16px;margin-top:12px;font-weight:600;color:#0a5d52}
+
+.btn{font-family:'Sora';font-weight:600;font-size:.88rem;border:none;border-radius:11px;padding:10px 16px;cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:8px}
+.btn.pri{background:var(--indigo);color:#fff}
+.btn.pri:hover{background:var(--indigo-deep)}
+.btn.ghost{background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--indigo);color:var(--indigo)}
+.btn.sm{padding:8px 13px;font-size:.82rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.note{border-radius:12px;padding:14px 16px;font-size:.9rem;display:flex;gap:12px;align-items:flex-start;margin-top:14px}
+.note .ic{flex-shrink:0;font-size:1.05rem}
+.note.idea{background:var(--indigo-tint2)}.note.idea b{color:var(--indigo-deep)}
+.note.pit{background:var(--amber-tint);color:#7a5400}.note.pit b{color:#b8770a}
+.note.good{background:var(--teal-tint);color:#0a5d52}.note.good b{color:#0a7363}
+
+table.dt{width:100%;border-collapse:collapse;font-size:.82rem;margin:8px 0}
+table.dt th,table.dt td{padding:6px 8px;text-align:center;border:1px solid var(--line)}
+table.dt th{background:var(--indigo-tint);color:var(--indigo-deep);font-weight:700;font-size:.74rem}
+table.dt tbody tr:nth-child(even){background:var(--indigo-tint2)}
+.yes{color:var(--teal);font-weight:700}.no{color:var(--rose);font-weight:700}
+
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.mod{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;cursor:pointer;transition:.2s}
+.mod:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:transparent}
+.mod .mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mod .mk{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.2rem}
+.mod .cnt{font-family:'JetBrains Mono';font-weight:600;font-size:.78rem;color:var(--ink-faint)}
+.mod h3{font-size:1.15rem;font-weight:700;margin-bottom:5px}
+.mod p{font-size:.86rem;color:var(--ink-soft)}
+
+.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{font-size:.8rem;font-weight:600;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink-soft);transition:.15s;font-family:inherit}
+.chip:hover{border-color:var(--indigo)}
+.chip.on{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+
+.exam-bar{position:sticky;top:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;z-index:10;box-shadow:var(--shadow)}
+.exam-bar b{font-family:'Sora';font-size:1.2rem}
+
+.mtoggle{display:none}
+@media(max-width:880px){
+  .sidebar{position:fixed;left:-300px;transition:.3s;box-shadow:var(--shadow-lg)}
+  .sidebar.open{left:0}
+  .topbar{display:flex;align-items:center;gap:14px;padding:14px 18px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40}
+  .mtoggle{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;border:1.5px solid var(--line);background:#fff;cursor:pointer}
+  .topbar b{font-family:'Sora';font-weight:800}
+  .wrap{padding:24px 16px 80px}
+  h1.title{font-size:1.8rem}.mods{grid-template-columns:1fr}
+  .scrim{display:none;position:fixed;inset:0;background:rgba(20,20,46,.4);z-index:45}
+  .scrim.show{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <svg class="brand-mark" viewBox="0 0 48 48" fill="none"><rect width="48" height="48" rx="13" fill="#5B4FE8"/><path d="M14 24h20M24 14v20" stroke="#fff" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="24" r="6" fill="#FF6B4A"/></svg>
+    <div class="brand-txt"><b>Bank Soal PKB</b><span>Latihan & Pembahasan Lengkap</span></div>
+  </div>
+  <button class="nav-item active" data-page="home"><span class="dot"></span>Beranda</button>
+  <div class="nav-label">Soal per Modul</div>
+  <button class="nav-item" data-page="k09"><span class="dot"></span>Naïve Bayes<span class="nav-num">K09</span></button>
+  <button class="nav-item" data-page="k11"><span class="dot"></span>Bayesian Network<span class="nav-num">K11</span></button>
+  <button class="nav-item" data-page="k12"><span class="dot"></span>Learning Observation<span class="nav-num">K12</span></button>
+  <button class="nav-item" data-page="k13"><span class="dot"></span>Neural Network<span class="nav-num">K13</span></button>
+  <div class="nav-label">Lainnya</div>
+  <button class="nav-item" data-page="exam"><span class="dot"></span>Ujian Campuran</button>
+  <button class="nav-item" data-page="rumus"><span class="dot"></span>Rumus Lengkap</button>
+  <div class="side-card"><b id="totalSoal">0</b>total soal dengan pembahasan langkah-demi-langkah.</div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main class="main">
+  <div class="topbar"><button class="mtoggle" id="mtoggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#16162E" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button><b>Bank Soal PKB</b></div>
+  <div id="pages"></div>
+</main>
+</div>
+<script>
+const DATA=[
+/* ================= K09 NAÏVE BAYES ================= */
+{m:'k09',d:'Mudah',type:'mcq',q:'Pada Bayes Rule P(H|E) = P(E|H)·P(H) / P(E), istilah P(H) disebut…',
+ opts:[{t:'Posterior',why:'Posterior adalah P(H|E), yaitu hasil akhir setelah melihat bukti.'},{t:'Prior',why:'Tepat. P(H) = keyakinan awal terhadap hipotesis sebelum melihat bukti apa pun.'},{t:'Likelihood',why:'Likelihood adalah P(E|H), kecocokan bukti bila H benar.'},{t:'Evidence',why:'Evidence adalah P(E), faktor penormalisasi di penyebut.'}],correct:1},
+{m:'k09',d:'Mudah',type:'mcq',q:'Asumsi inti yang membuat Naïve Bayes disebut "naif" adalah…',
+ opts:[{t:'Semua kelas punya prior sama besar',why:'Prior antar kelas boleh berbeda (mis. 9/14 vs 5/14).'},{t:'Setiap fitur saling bebas (independen) bila kelas diketahui',why:'Tepat. Independensi kondisional inilah yang membuat P(X₁…Xₙ|Y) = ∏P(Xᵢ|Y).'},{t:'Data harus berdistribusi normal',why:'Itu hanya untuk Gaussian NB pada fitur kontinu, bukan asumsi inti.'},{t:'Jumlah fitur harus genap',why:'Tidak ada syarat seperti ini.'}],correct:1},
+{m:'k09',d:'Mudah',type:'calc',q:'Diberikan tabel frekuensi dataset "main golf", hitung likelihood P(Sunny | Yes) dan P(Sunny | No).',
+ given:'Dari 14 hari: 9 hari Yes, 5 hari No. Hari Yes dengan Outlook=Sunny ada 2; hari No dengan Sunny ada 3.',
+ ans:'P(Sunny|Yes)=2/9≈0.222 ; P(Sunny|No)=3/5=0.6',
+ sol:`<div class="step"><h4>Rumus likelihood</h4><div class="fml">P(nilai | kelas) = <span class="frac"><span class="top">jumlah hari (nilai, kelas)</span><span class="bot">jumlah hari kelas</span></span></div></div>
+ <div class="step"><h4>Substitusi</h4><p>P(Sunny|Yes) = 2/9 ≈ <b>0.222</b><br>P(Sunny|No) = 3/5 = <b>0.6</b></p></div>
+ <div class="ansbox">Pembagi memakai total tiap kelas (9 untuk Yes, 5 untuk No), bukan total 14.</div>`},
+{m:'k09',d:'Sedang',type:'calc',q:'Klasifikasikan hari X = (Outlook=Sunny, Temp=Cool, Humidity=High, Windy=True). Apakah main golf atau tidak?',
+ given:'Likelihood (Yes/9, No/5): Sunny 2/9·3/5 · Cool 3/9·1/5 · High 3/9·4/5 · True 3/9·3/5. Prior: P(Yes)=9/14, P(No)=5/14.',
+ ans:'P(Yes|X)≈20.5%, P(No|X)≈79.5% → TIDAK main golf',
+ sol:`<div class="step"><h4>Rumus</h4><div class="fml">P(kelas | X) ∝ P(kelas) · ∏ P(Xᵢ | kelas)</div></div>
+ <div class="step"><h4>Skor kelas Yes</h4><p class="mono">9/14 × 2/9 × 3/9 × 3/9 × 3/9 = 0.643 × 0.222 × 0.333 × 0.333 × 0.333 ≈ <b>0.00529</b></p></div>
+ <div class="step"><h4>Skor kelas No</h4><p class="mono">5/14 × 3/5 × 1/5 × 4/5 × 3/5 = 0.357 × 0.6 × 0.2 × 0.8 × 0.6 ≈ <b>0.02057</b></p></div>
+ <div class="step"><h4>Normalisasi</h4><p>P(Yes|X) = 0.00529 / (0.00529+0.02057) ≈ <b>0.205</b><br>P(No|X) = 0.02057 / 0.02586 ≈ <b>0.795</b></p></div>
+ <div class="ansbox">No &gt; Yes → keputusan <b>TIDAK main golf</b>. Tanda ∝ dipakai karena penyebut P(X) sama untuk kedua kelas, jadi cukup dibandingkan skornya.</div>`},
+{m:'k09',d:'Sedang',type:'calc',q:'Sebuah model NB sederhana untuk diagnosa tanaman sakit (Y) dengan dua gejala. Diketahui P(Y)=0.3, P(X₁|Y)=0.8, P(X₂|Y)=0.7. Hitung skor P(Y|X₁,X₂).',
+ given:'Asumsikan independensi kondisional antar gejala.',
+ ans:'∝ 0.168',
+ sol:`<div class="step"><h4>Rumus</h4><div class="fml">P(Y|X₁,X₂) ∝ P(Y)·P(X₁|Y)·P(X₂|Y)</div></div>
+ <div class="step"><h4>Hitung</h4><p class="mono">0.3 × 0.8 × 0.7 = <b>0.168</b></p></div>
+ <div class="ansbox">Skor 0.168 ini belum dinormalisasi; untuk keputusan akhir bandingkan dengan skor kelas "tidak sakit".</div>`},
+{m:'k09',d:'Sulit',type:'calc',q:'Untuk hari X = (Overcast, Mild, Normal, False), kelas "No" punya likelihood P(Overcast|No)=0/5=0. Apa akibatnya, dan bagaimana memperbaikinya?',
+ given:'Naïve Bayes mengalikan semua likelihood. Overcast tak pernah muncul bersama "No" di data training.',
+ ans:'P(No|X)=0 (zero-frequency); perbaiki dengan Laplace smoothing → P(Overcast|No)=1/8=0.125',
+ sol:`<div class="step"><h4>Masalah</h4><p>Karena perkalian, satu faktor nol membuat seluruh skor kelas No = 0, sehingga model "memaksa" prediksi Yes — padahal Overcast+No mungkin hanya belum terlihat, bukan mustahil.</p></div>
+ <div class="step"><h4>Rumus Laplace smoothing</h4><div class="fml">P(Xᵢ|Y) = <span class="frac"><span class="top">count(Xᵢ,Y) + α</span><span class="bot">count(Y) + α·k</span></span></div><p>α biasanya 1; k = banyak nilai berbeda fitur (Outlook: Sunny/Overcast/Rainy → k=3).</p></div>
+ <div class="step"><h4>Hitung dengan α=1</h4><p class="mono">P(Overcast|No) = (0+1)/(5+1×3) = 1/8 = <b>0.125</b></p></div>
+ <div class="ansbox">Setelah smoothing tak ada lagi likelihood nol, sehingga kelas No tetap punya peluang dihitung adil.</div>`},
+{m:'k09',d:'Sedang',type:'mcq',q:'Laplace smoothing dengan parameter α terutama dipakai untuk mengatasi…',
+ opts:[{t:'Overfitting pada data besar',why:'Bukan; smoothing menangani frekuensi nol, bukan overfitting umum.'},{t:'Masalah zero-frequency (probabilitas 0 merusak perkalian)',why:'Tepat. Menambah α menjamin tak ada likelihood bernilai nol.'},{t:'Kelas yang tidak seimbang',why:'Imbalance ditangani lewat penyesuaian prior/teknik lain.'},{t:'Korelasi antar fitur',why:'Korelasi adalah keterbatasan asumsi NB; smoothing tak mengatasinya.'}],correct:1},
+{m:'k09',d:'Mudah',type:'mcq',q:'Pernyataan yang benar tentang nilai posterior Naïve Bayes yang belum dinormalisasi (memakai ∝):',
+ opts:[{t:'Nilainya harus berjumlah 1',why:'Justru karena belum dinormalisasi, jumlahnya tidak harus 1.'},{t:'Kita tetap bisa memilih kelas dengan membandingkan skor terbesar',why:'Tepat. Penyebut P(X) sama untuk semua kelas, jadi cukup bandingkan pembilangnya.'},{t:'Skor harus selalu lebih besar dari 1',why:'Skor justru sering jauh di bawah 1 karena perkalian banyak pecahan.'},{t:'Tidak bisa dipakai untuk keputusan',why:'Bisa; argmax skor sudah cukup untuk klasifikasi.'}],correct:1},
+{m:'k09',d:'Sedang',type:'calc',q:'Hitung P(High|Yes), P(Normal|Yes), P(High|No), P(Normal|No) untuk fitur Humidity, lalu jelaskan maknanya.',
+ given:'Humidity=High: Yes 3, No 4. Humidity=Normal: Yes 6, No 1. Total Yes=9, No=5.',
+ ans:'High|Yes=3/9, Normal|Yes=6/9, High|No=4/5, Normal|No=1/5',
+ sol:`<div class="step"><h4>Hitung tiap likelihood</h4><p class="mono">P(High|Yes)=3/9≈0.333 ; P(Normal|Yes)=6/9≈0.667<br>P(High|No)=4/5=0.8 ; P(Normal|No)=1/5=0.2</p></div>
+ <div class="step"><h4>Makna</h4><p>Saat main (Yes), kelembapan cenderung Normal (0.667). Saat tidak main (No), kelembapan cenderung High (0.8). Jadi Humidity=High adalah sinyal kuat ke arah "No".</p></div>
+ <div class="ansbox">Tiap kolom likelihood untuk satu kelas berjumlah 1 (3/9+6/9=1; 4/5+1/5=1).</div>`},
+{m:'k09',d:'Sulit',type:'mcq',q:'Klasifikasi email spam: untuk email baru, P(Ham|email) ∝ 0.00094 dan P(Spam|email) ∝ 0.00001. Keputusan dan alasannya?',
+ opts:[{t:'Spam, karena nilainya lebih kecil dan mencurigakan',why:'Logika terbalik: kita pilih skor terbesar, dan 0.00094 (Ham) jauh lebih besar.'},{t:'Ham, karena skor Ham jauh lebih besar dari Spam',why:'Tepat. argmax memilih kelas dengan posterior tertinggi; Ham menang ~94× lipat.'},{t:'Tidak bisa diputuskan karena keduanya sangat kecil',why:'Nilai kecil itu wajar (perkalian banyak probabilitas); perbandingan tetap valid.'},{t:'Ham dan Spam sama mungkin',why:'Tidak sama; selisihnya hampir dua orde besaran.'}],correct:1},
+{m:'k09',d:'Mudah',type:'mcq',q:'Perbedaan kunci pandangan Frequentist vs Bayesian adalah…',
+ opts:[{t:'Frequentist memakai prior, Bayesian tidak',why:'Terbalik. Justru Bayesian yang memasukkan prior.'},{t:'Bayesian memperbarui keyakinan dengan prior + data; Frequentist mengandalkan frekuensi data jangka panjang',why:'Tepat. Bayesian menggabungkan prior dan bukti jadi posterior; frequentist menafsirkan probabilitas sebagai frekuensi relatif.'},{t:'Keduanya identik',why:'Berbeda dalam interpretasi probabilitas dan peran prior.'},{t:'Frequentist hanya untuk data kontinu',why:'Tidak ada batasan seperti itu.'}],correct:1},
+{m:'k09',d:'Sedang',type:'calc',q:'Sebuah penyakit menjangkiti 1% populasi (P(D)=0.01). Tes positif benar 90% pada penderita (P(+|D)=0.9) dan positif palsu 20% pada sehat (P(+|¬D)=0.2). Jika seseorang tes positif, hitung P(D|+).',
+ given:'P(D)=0.01, P(¬D)=0.99, P(+|D)=0.9, P(+|¬D)=0.2.',
+ ans:'P(D|+) ≈ 0.043 (4.3%)',
+ sol:`<div class="step"><h4>Bayes Rule</h4><div class="fml">P(D|+) = <span class="frac"><span class="top">P(+|D)·P(D)</span><span class="bot">P(+)</span></span></div></div>
+ <div class="step"><h4>Total probability untuk P(+)</h4><p class="mono">P(+) = P(+|D)P(D) + P(+|¬D)P(¬D)<br>= (0.9)(0.01) + (0.2)(0.99) = 0.009 + 0.198 = 0.207</p></div>
+ <div class="step"><h4>Hitung posterior</h4><p class="mono">P(D|+) = 0.009 / 0.207 ≈ <b>0.0435</b></p></div>
+ <div class="ansbox">Meski tesnya cukup akurat, peluang benar-benar sakit hanya ~4.3% karena penyakitnya langka (base rate rendah). Ini "base-rate fallacy".</div>`},
+
+/* ================= K11 BAYESIAN NETWORK ================= */
+{m:'k11',d:'Mudah',type:'mcq',q:'Sebuah Bayesian Network secara struktur harus berupa…',
+ opts:[{t:'Graph berarah yang boleh ada siklus',why:'Siklus dilarang: X→Y→Z→X tidak diperbolehkan.'},{t:'Directed Acyclic Graph (DAG)',why:'Tepat. Berarah dan tanpa siklus, agar distribusi gabungan bisa difaktorkan lewat parent tiap node.'},{t:'Graph tak berarah',why:'Itu Markov Network; BN punya arah sebab-akibat.'},{t:'Pohon biner',why:'BN bisa berstruktur graf apa pun selama acyclic.'}],correct:1},
+{m:'k11',d:'Mudah',type:'mcq',q:'Faktorisasi joint probability untuk jaringan Cloudy→{Sprinkler,Rain}→WetGrass yang benar adalah…',
+ opts:[{t:'P(C,S,R,W) = P(C)P(S)P(R)P(W)',why:'Salah; ini mengasumsikan semua independen, mengabaikan struktur.'},{t:'P(C,S,R,W) = P(C)·P(S|C)·P(R|C)·P(W|S,R)',why:'Tepat. Tiap node dikondisikan pada parent-nya: S&R pada C, W pada S&R.'},{t:'P(C,S,R,W) = P(W)P(S|W)P(R|W)P(C|S,R)',why:'Arah salah; ini membalik hubungan sebab-akibat.'},{t:'P(C,S,R,W) = P(C|S,R,W)',why:'Itu bukan faktorisasi; tidak memanfaatkan struktur lokal.'}],correct:1},
+{m:'k11',d:'Mudah',type:'calc',q:'Hitung probabilitas tak bersyarat P(Rain) jika P(R|Cloudy)=0.8, P(R|¬Cloudy)=0.1, dan P(Cloudy)=0.5.',
+ given:'Rain punya satu parent: Cloudy.',
+ ans:'P(Rain) = 0.45',
+ sol:`<div class="step"><h4>Total probability (marginalisasi Cloudy)</h4><div class="fml">P(R) = P(R|C)P(C) + P(R|¬C)P(¬C)</div></div>
+ <div class="step"><h4>Hitung</h4><p class="mono">= (0.8)(0.5) + (0.1)(0.5) = 0.40 + 0.05 = <b>0.45</b></p></div>
+ <div class="ansbox">Untuk mendapatkan probabilitas marginal sebuah node, jumlahkan atas semua nilai parent-nya.</div>`},
+{m:'k11',d:'Mudah',type:'calc',q:'Struktur Rain → WetGrass. Diketahui P(R)=0.4, P(W|R)=0.9, P(W|¬R)=0.2. Jika rumput basah, hitung P(R|W).',
+ given:'Inferensi diagnostik (efek → sebab).',
+ ans:'P(R|W) = 0.75',
+ sol:`<div class="step"><h4>Hitung P(W) lewat total probability</h4><p class="mono">P(W) = P(W|R)P(R) + P(W|¬R)P(¬R) = (0.9)(0.4)+(0.2)(0.6) = 0.36 + 0.12 = 0.48</p></div>
+ <div class="step"><h4>Bayes Rule</h4><div class="fml">P(R|W) = <span class="frac"><span class="top">P(W|R)P(R)</span><span class="bot">P(W)</span></span> = <span class="frac"><span class="top">0.36</span><span class="bot">0.48</span></span> = <b>0.75</b></div></div>
+ <div class="ansbox">Bukti "rumput basah" menaikkan keyakinan terjadi hujan dari prior 0.40 menjadi 0.75.</div>`},
+{m:'k11',d:'Sedang',type:'calc',q:'Struktur S,R → W. P(R)=0.4, P(W|R,S)=0.95, P(W|¬R,S)=0.90. Sprinkler menyala, kondisi hujan tidak diketahui. Hitung P(W|S).',
+ given:'Rain adalah variabel tersembunyi (tidak diketahui).',
+ ans:'P(W|S) = 0.92',
+ sol:`<div class="step"><h4>Marginalisasi atas R</h4><div class="fml">P(W|S) = P(W|R,S)P(R) + P(W|¬R,S)P(¬R)</div></div>
+ <div class="step"><h4>Hitung</h4><p class="mono">= (0.95)(0.4) + (0.90)(0.6) = 0.38 + 0.54 = <b>0.92</b></p></div>
+ <div class="ansbox">Variabel yang tidak diketahui harus dijumlahkan (marginalisasi) atas semua nilainya, dibobot prior masing-masing.</div>`},
+{m:'k11',d:'Sulit',type:'calc',q:'S,R → W. P(S)=0.2, P(R)=0.4. CPT: P(W|R,S)=0.95, P(W|R,¬S)=0.90, P(W|¬R,S)=0.90, P(W|¬R,¬S)=0.10. Rumput basah, hitung P(S|W).',
+ given:'Inferensi diagnostik dengan dua sebab. Dari soal sebelumnya P(W|S)=0.92.',
+ ans:'P(S|W) ≈ 0.35',
+ sol:`<div class="step"><h4>Bayes Rule</h4><div class="fml">P(S|W) = <span class="frac"><span class="top">P(W|S)·P(S)</span><span class="bot">P(W)</span></span></div><p>P(W|S)=0.92 (hasil sebelumnya), P(S)=0.2.</p></div>
+ <div class="step"><h4>Hitung P(W) (marginalisasi S dan R)</h4><p class="mono">P(W) = (0.95)(0.4)(0.2) + (0.90)(0.4)(0.8) + (0.90)(0.6)(0.2) + (0.10)(0.6)(0.8)<br>= 0.076 + 0.288 + 0.108 + 0.048 = 0.52</p></div>
+ <div class="step"><h4>Gabungkan</h4><p class="mono">P(S|W) = (0.92)(0.2)/0.52 = 0.184/0.52 ≈ <b>0.354</b></p></div>
+ <div class="ansbox">≈ 0.35. Ini struktur collider: mengamati efek W membuat sebab S dan R menjadi saling dependen.</div>`},
+{m:'k11',d:'Sulit',type:'calc',q:'Cloudy → S,R → W. P(C)=0.5, P(S|C)=0.1, P(R|C)=0.8. CPT W sama seperti soal diagnostik. Hitung P(W|C) (mixed inference).',
+ given:'P(S|C)=0.1 → P(¬S|C)=0.9 ; P(R|C)=0.8 → P(¬R|C)=0.2. Marginalisasi S dan R.',
+ ans:'P(W|C) = 0.76',
+ sol:`<div class="step"><h4>Rumus (jumlahkan semua kombinasi S,R)</h4><div class="fml">P(W|C) = Σ<sub>s,r</sub> P(W|r,s)·P(r|C)·P(s|C)</div></div>
+ <div class="step"><h4>Hitung empat suku</h4><p class="mono">(0.95)(0.8)(0.1) = 0.076<br>(0.90)(0.8)(0.9) = 0.648<br>(0.90)(0.2)(0.1) = 0.018<br>(0.10)(0.2)(0.9) = 0.018</p></div>
+ <div class="step"><h4>Jumlahkan</h4><p class="mono">0.076 + 0.648 + 0.018 + 0.018 = <b>0.76</b></p></div>
+ <div class="ansbox">Karena mendung, hujan kemungkinan besar (0.8) sehingga rumput cenderung basah: P(W|C)=0.76.</div>`},
+{m:'k11',d:'Sedang',type:'mcq',q:'Pada struktur collider A → B ← C, A dan C menjadi DEPENDEN ketika…',
+ opts:[{t:'Tidak pernah dependen',why:'Mereka jadi dependen begitu B diketahui.'},{t:'B (efek bersama) diamati / diketahui',why:'Tepat. Mengamati efek bersama menciptakan ketergantungan antar dua sebab — dasar explaining away.'},{t:'A dan C punya prior sama',why:'Prior tidak menentukan dependensi struktural.'},{t:'Selalu dependen tanpa syarat',why:'Sebelum B diamati, A dan C justru independen.'}],correct:1},
+{m:'k11',d:'Sedang',type:'mcq',q:'Pada struktur fork B → A dan B → C, A dan C menjadi INDEPENDEN ketika…',
+ opts:[{t:'B diketahui',why:'Tepat. Mengetahui sebab bersama B "memutus" jalur informasi antara A dan C.'},{t:'B tidak diketahui',why:'Justru sebaliknya — tanpa tahu B, A dan C tampak berkorelasi melalui B.'},{t:'A diketahui',why:'Yang relevan adalah variabel tengah (B), bukan A.'},{t:'Tidak pernah independen',why:'Mereka independen secara kondisional bila B diketahui.'}],correct:0},
+{m:'k11',d:'Sedang',type:'mcq',q:'"Explaining away" paling tepat digambarkan sebagai…',
+ opts:[{t:'Dua efek berbagi satu sebab',why:'Itu struktur fork, bukan explaining away.'},{t:'Mengetahui satu sebab menurunkan keyakinan pada sebab lain dari efek yang sama',why:'Tepat. Jika sprinkler menyala menjelaskan rumput basah, peluang hujan justru turun.'},{t:'Prior selalu sama dengan posterior',why:'Tidak berkaitan.'},{t:'Semua node selalu independen',why:'Justru observasi efek menciptakan dependensi.'}],correct:1},
+{m:'k11',d:'Mudah',type:'mcq',q:'Conditional independence P(C|A,G,S)=P(C|S) berarti…',
+ opts:[{t:'A dan G tidak pernah memengaruhi C',why:'Mereka bisa relevan; hanya menjadi tak relevan SETELAH S diketahui.'},{t:'Jika S sudah diketahui, A dan G tak menambah informasi untuk C',why:'Tepat. S "menyaring" pengaruh A dan G terhadap C dalam struktur ini.'},{t:'C menyebabkan S',why:'Notasi ini soal independensi, bukan arah sebab.'},{t:'A, G, S semuanya independen',why:'Tidak; ini independensi kondisional spesifik terhadap C diberikan S.'}],correct:1},
+{m:'k11',d:'Sedang',type:'mcq',q:'Tentang empat jenis inferensi pada Bayesian Network, pernyataan yang BENAR adalah…',
+ opts:[{t:'Diagnostic = sebab→efek',why:'Terbalik. Diagnostic adalah efek→sebab, mis. P(Rain|Wet).'},{t:'Causal = sebab→efek; Diagnostic = efek→sebab; Intercausal = explaining away; Mixed = kombinasi',why:'Tepat. Inilah keempat arah reasoning pada BN.'},{t:'Mixed hanya memakai satu bukti',why:'Mixed justru menggabungkan beberapa bukti di node sebab dan akibat.'},{t:'Intercausal sama dengan causal',why:'Berbeda; intercausal menyangkut dua sebab yang bersaing menjelaskan satu efek.'}],correct:1},
+
+/* ================= K12 LEARNING FROM OBSERVATION ================= */
+{m:'k12',d:'Mudah',type:'mcq',q:'Pasangan jenis pembelajaran dan ciri yang BENAR adalah…',
+ opts:[{t:'Supervised = belajar tanpa label',why:'Terbalik. Supervised justru memakai contoh ber-label (input + jawaban benar).'},{t:'Supervised = input ber-label; Unsupervised = cari pola tanpa label; Reinforcement = belajar dari reward',why:'Tepat. Inilah tiga paradigma utama pembelajaran.'},{t:'Reinforcement = data label lengkap',why:'RL belajar dari sinyal reward, bukan label lengkap tiap langkah.'},{t:'Unsupervised butuh guru memberi jawaban',why:'Unsupervised tidak punya label/jawaban.'}],correct:1},
+{m:'k12',d:'Mudah',type:'mcq',q:'Prinsip inductive learning + Occam\'s razor menyarankan memilih hipotesis yang…',
+ opts:[{t:'Paling rumit agar mencakup semua kasus',why:'Sebaliknya; kerumitan berlebih cenderung overfitting.'},{t:'Konsisten dengan data tapi sesederhana mungkin',why:'Tepat. Pilih yang cocok dengan contoh namun paling sederhana — versi formal metode ilmiah.'},{t:'Mengabaikan data training',why:'Hipotesis harus konsisten dengan data.'},{t:'Selalu berupa pohon terdalam',why:'Pohon yang terlalu dalam justru menghafal noise.'}],correct:1},
+{m:'k12',d:'Mudah',type:'calc',q:'Hitung entropy dataset cuaca penuh yang berisi 9 "Yes" dan 5 "No".',
+ given:'Entropy(S) = −p log₂ p − q log₂ q. p = proporsi Yes, q = proporsi No.',
+ ans:'Entropy ≈ 0.940 bit',
+ sol:`<div class="step"><h4>Hitung proporsi</h4><p class="mono">p = 9/14 ≈ 0.643 ; q = 5/14 ≈ 0.357</p></div>
+ <div class="step"><h4>Substitusi ke rumus</h4><p class="mono">E = −0.643·log₂(0.643) − 0.357·log₂(0.357)<br>= −0.643·(−0.637) − 0.357·(−1.486)<br>= 0.410 + 0.530 = <b>0.940 bit</b></p></div>
+ <div class="ansbox">Entropy 0.940 (mendekati 1) menandakan dataset masih cukup campur aduk antara Yes dan No.</div>`},
+{m:'k12',d:'Sedang',type:'calc',q:'Hitung entropy sebuah cabang yang berisi 3 "Yes" dan 2 "No".',
+ given:'Total 5 contoh.',
+ ans:'Entropy ≈ 0.971 bit',
+ sol:`<div class="step"><h4>Proporsi</h4><p class="mono">p = 3/5 = 0.6 ; q = 2/5 = 0.4</p></div>
+ <div class="step"><h4>Hitung</h4><p class="mono">E = −0.6·log₂(0.6) − 0.4·log₂(0.4)<br>= −0.6·(−0.737) − 0.4·(−1.322)<br>= 0.442 + 0.529 = <b>0.971 bit</b></p></div>
+ <div class="ansbox">Cabang 3:2 hampir seimbang, jadi entropy-nya tinggi (mendekati 1).</div>`},
+{m:'k12',d:'Mudah',type:'calc',q:'Berapa entropy cabang Overcast yang berisi 4 "Yes" dan 0 "No"? Apa implikasinya untuk pohon?',
+ given:'Cabang murni satu kelas.',
+ ans:'Entropy = 0 → langsung jadi daun "Yes"',
+ sol:`<div class="step"><h4>Substitusi</h4><p class="mono">p = 4/4 = 1, q = 0. Menurut konvensi 0·log₂0 = 0.<br>E = −1·log₂(1) − 0 = −1·0 = <b>0</b></p></div>
+ <div class="step"><h4>Implikasi</h4><p>Node murni (entropy 0) tidak perlu dipecah lagi → langsung menjadi <b>daun</b> dengan keputusan "Yes".</p></div>
+ <div class="ansbox">Inilah alasan cabang Overcast pada pohon cuaca langsung berhenti sebagai daun.</div>`},
+{m:'k12',d:'Sulit',type:'calc',q:'Hitung Information Gain untuk atribut Outlook. Outlook membagi data jadi Sunny(2 Yes,3 No), Overcast(4,0), Rainy(3,2). Entropy awal = 0.940.',
+ given:'Gain(S,A) = Entropy(S) − Σ (|Sᵥ|/|S|)·Entropy(Sᵥ). Entropy: Sunny(2,3)=0.971, Overcast(4,0)=0, Rainy(3,2)=0.971.',
+ ans:'Gain(Outlook) ≈ 0.247 bit',
+ sol:`<div class="step"><h4>Hitung entropy sisa (weighted)</h4><p class="mono">Sisa = (5/14)·0.971 + (4/14)·0 + (5/14)·0.971<br>= 0.347 + 0 + 0.347 = 0.694</p></div>
+ <div class="step"><h4>Information Gain</h4><p class="mono">Gain = 0.940 − 0.694 = <b>0.247 bit</b></p></div>
+ <div class="ansbox">Cabang Overcast yang murni (entropy 0) sangat menurunkan entropy sisa, sehingga gain Outlook tinggi.</div>`},
+{m:'k12',d:'Sulit',type:'calc',q:'Hitung Information Gain atribut Humidity. High(3 Yes,4 No), Normal(6 Yes,1 No). Entropy awal 0.940.',
+ given:'Entropy: High(3,4)=0.985, Normal(6,1)=0.592. Masing-masing 7 contoh.',
+ ans:'Gain(Humidity) ≈ 0.152 bit',
+ sol:`<div class="step"><h4>Entropy sisa</h4><p class="mono">Sisa = (7/14)·0.985 + (7/14)·0.592 = 0.4925 + 0.296 = 0.788</p></div>
+ <div class="step"><h4>Gain</h4><p class="mono">Gain = 0.940 − 0.788 = <b>0.152 bit</b></p></div>
+ <div class="ansbox">Gain Humidity (0.152) lebih kecil dari Outlook (0.247), jadi Outlook tetap menang sebagai akar.</div>`},
+{m:'k12',d:'Sedang',type:'calc',q:'Hitung Information Gain atribut Windy. False(6 Yes,2 No), True(3 Yes,3 No). Entropy awal 0.940.',
+ given:'Entropy: False(6,2)=0.811 (8 contoh), True(3,3)=1.0 (6 contoh).',
+ ans:'Gain(Windy) ≈ 0.048 bit',
+ sol:`<div class="step"><h4>Entropy sisa</h4><p class="mono">Sisa = (8/14)·0.811 + (6/14)·1.0 = 0.463 + 0.429 = 0.892</p></div>
+ <div class="step"><h4>Gain</h4><p class="mono">Gain = 0.940 − 0.892 = <b>0.048 bit</b></p></div>
+ <div class="ansbox">True(3,3) seimbang sempurna (entropy 1), jadi Windy kurang informatif → gain kecil.</div>`},
+{m:'k12',d:'Sedang',type:'mcq',q:'Urutan gain: Outlook 0.247, Humidity 0.152, Windy 0.048, Temperature 0.029. ID3 memilih akar berdasarkan…',
+ opts:[{t:'Atribut dengan nilai berbeda terbanyak',why:'Bukan; banyak nilai bisa menyesatkan dan tidak dipakai ID3.'},{t:'Information gain tertinggi → Outlook',why:'Tepat. ID3 memilih atribut yang paling mengurangi entropy, yaitu Outlook (0.247).'},{t:'Atribut paling kiri di tabel',why:'Urutan kolom tidak relevan.'},{t:'Atribut dengan entropy tertinggi',why:'Kita ingin MENGURANGI entropy, jadi pilih gain terbesar, bukan entropy terbesar.'}],correct:1},
+{m:'k12',d:'Mudah',type:'mcq',q:'Entropy sebuah node bernilai MAKSIMUM (1 bit untuk 2 kelas) ketika…',
+ opts:[{t:'Semua contoh satu kelas',why:'Itu entropy minimum (0) — node murni.'},{t:'Komposisi 50:50 antar dua kelas',why:'Tepat. Ketidakpastian tertinggi → entropy maksimum.'},{t:'Hanya ada satu contoh',why:'Jumlah contoh tak menentukan; komposisinya yang penting.'},{t:'Node kosong',why:'Node kosong didefinisikan entropy 0.'}],correct:1},
+{m:'k12',d:'Mudah',type:'mcq',q:'Pohon cuaca diterjemahkan menjadi aturan. Aturan yang BENAR untuk cabang Sunny adalah…',
+ opts:[{t:'IF Outlook=Sunny THEN Yes',why:'Belum lengkap; cabang Sunny masih dipecah oleh Humidity.'},{t:'IF Outlook=Sunny AND Humidity=High THEN No; IF Sunny AND Normal THEN Yes',why:'Tepat. Setelah Sunny, Humidity menentukan: High→No, Normal→Yes.'},{t:'IF Outlook=Sunny AND Windy=True THEN No',why:'Windy dipakai di cabang Rain, bukan Sunny.'},{t:'IF Humidity=High THEN No untuk semua Outlook',why:'Hanya berlaku di bawah cabang Sunny, tidak universal.'}],correct:1},
+{m:'k12',d:'Sedang',type:'mcq',q:'Kelemahan information gain yang membuat orang kadang memakai Gain Ratio adalah…',
+ opts:[{t:'Gain selalu negatif',why:'Gain tidak pernah negatif.'},{t:'Gain bias terhadap atribut dengan banyak nilai berbeda',why:'Tepat. Atribut seperti "ID/tanggal" bisa punya gain tinggi semu; Gain Ratio menormalkannya.'},{t:'Gain tidak bisa dihitung untuk fitur kategorikal',why:'Justru sangat cocok untuk kategorikal.'},{t:'Gain mengabaikan entropy',why:'Gain justru dibangun dari entropy.'}],correct:1},
+
+/* ================= K13 NEURAL NETWORK ================= */
+{m:'k13',d:'Mudah',type:'calc',q:'Sebuah neuron menerima a₁=0.8, a₂=0.4 dengan bobot w₁=0.6, w₂=0.3 dan bias b=0.2. Hitung z (pra-aktivasi).',
+ given:'z = a₁w₁ + a₂w₂ + b',
+ ans:'z = 0.80',
+ sol:`<div class="step"><h4>Substitusi</h4><p class="mono">z = (0.8)(0.6) + (0.4)(0.3) + 0.2<br>= 0.48 + 0.12 + 0.2 = <b>0.80</b></p></div>
+ <div class="ansbox">z adalah jumlah berbobot input ditambah bias, sebelum melewati fungsi aktivasi.</div>`},
+{m:'k13',d:'Mudah',type:'calc',q:'Hitung output sigmoid untuk z = 1.1.',
+ given:'σ(z) = 1 / (1 + e⁻ᶻ)',
+ ans:'σ(1.1) ≈ 0.750',
+ sol:`<div class="step"><h4>Hitung e⁻ᶻ</h4><p class="mono">e⁻¹·¹ ≈ 0.333</p></div>
+ <div class="step"><h4>Sigmoid</h4><p class="mono">σ(1.1) = 1 / (1 + 0.333) = 1 / 1.333 ≈ <b>0.750</b></p></div>
+ <div class="ansbox">Sigmoid memetakan z ke rentang (0,1), cocok untuk probabilitas/klasifikasi biner.</div>`},
+{m:'k13',d:'Sedang',type:'calc',q:'Forward propagation 2→2→1, semua sigmoid. Input x=[0.8,0.4]. W₁=[[0.5,0.4],[0.3,0.6]], b₁=[0.1,0]. W₂=[0.7,0.5], b₂=0.1. Hitung output ŷ.',
+ given:'Hitung z hidden → aktivasi hidden → z output → aktivasi output.',
+ ans:'ŷ ≈ 0.705',
+ sol:`<div class="step"><h4>Pra-aktivasi hidden</h4><p class="mono">z₁ = 0.5·0.8 + 0.4·0.4 + 0.1 = 0.40+0.16+0.1 = 0.66<br>z₂ = 0.3·0.8 + 0.6·0.4 + 0 = 0.24+0.24 = 0.48</p></div>
+ <div class="step"><h4>Aktivasi hidden</h4><p class="mono">h₁ = σ(0.66) ≈ 0.659<br>h₂ = σ(0.48) ≈ 0.618</p></div>
+ <div class="step"><h4>Output</h4><p class="mono">z = 0.7·0.659 + 0.5·0.618 + 0.1 = 0.461+0.309+0.1 = 0.870<br>ŷ = σ(0.870) ≈ <b>0.705</b></p></div>
+ <div class="ansbox">Sinyal mengalir lapis demi lapis: tiap neuron menghitung z lalu σ(z) sebelum diteruskan.</div>`},
+{m:'k13',d:'Sedang',type:'calc',q:'Output jaringan ŷ = 0.75, target y = 1. Hitung loss MSE.',
+ given:'L = ½(ŷ − y)²',
+ ans:'L ≈ 0.03125',
+ sol:`<div class="step"><h4>Substitusi</h4><p class="mono">L = ½(0.75 − 1)² = ½(−0.25)² = ½·0.0625 = <b>0.03125</b></p></div>
+ <div class="ansbox">Loss mengukur jarak prediksi dari target; makin kecil makin baik. Faktor ½ memudahkan turunan nanti.</div>`},
+{m:'k13',d:'Sulit',type:'calc',q:'Backpropagation satu neuron: x=2, w=0.5, b=0.1, sigmoid, target y=1. Hitung ∂L/∂w menggunakan aturan rantai (L = ½(ŷ−y)²).',
+ given:'∂L/∂w = (∂L/∂ŷ)·(∂ŷ/∂z)·(∂z/∂w), dengan ∂ŷ/∂z = ŷ(1−ŷ) untuk sigmoid.',
+ ans:'∂L/∂w ≈ −0.094',
+ sol:`<div class="step"><h4>Forward dulu</h4><p class="mono">z = (0.5)(2)+0.1 = 1.1 → ŷ = σ(1.1) ≈ 0.750</p></div>
+ <div class="step"><h4>Tiga faktor rantai</h4><p class="mono">∂L/∂ŷ = ŷ − y = 0.750 − 1 = −0.250<br>∂ŷ/∂z = ŷ(1−ŷ) = 0.750·0.250 = 0.1875<br>∂z/∂w = x = 2</p></div>
+ <div class="step"><h4>Kalikan</h4><p class="mono">∂L/∂w = (−0.250)(0.1875)(2) = <b>−0.0938</b></p></div>
+ <div class="ansbox">Aturan rantai menelusuri error mundur dari loss ke bobot. Tanda negatif berarti menaikkan w akan menurunkan loss.</div>`},
+{m:'k13',d:'Sulit',type:'calc',q:'Lanjutan soal backprop: hitung ∂L/∂b lalu perbarui w dan b dengan learning rate η = 0.1. (∂L/∂w = −0.0938)',
+ given:'∂L/∂b = (∂L/∂ŷ)·(∂ŷ/∂z)·1. Update: param ← param − η·gradien.',
+ ans:'∂L/∂b ≈ −0.047 ; w_baru ≈ 0.509 ; b_baru ≈ 0.105',
+ sol:`<div class="step"><h4>Gradien bias</h4><p class="mono">∂L/∂b = (−0.250)(0.1875)(1) = <b>−0.0469</b></p></div>
+ <div class="step"><h4>Update bobot</h4><p class="mono">w ← 0.5 − 0.1·(−0.0938) = 0.5 + 0.00938 = <b>0.5094</b></p></div>
+ <div class="step"><h4>Update bias</h4><p class="mono">b ← 0.1 − 0.1·(−0.0469) = 0.1 + 0.00469 = <b>0.1047</b></p></div>
+ <div class="ansbox">Gradien negatif → param naik → ŷ bergerak mendekati target 1. Ulangi ribuan kali = proses "belajar".</div>`},
+{m:'k13',d:'Mudah',type:'mcq',q:'Tanpa fungsi aktivasi non-linear, neural network bertumpuk banyak layer akan…',
+ opts:[{t:'Bisa belajar pola non-linear apa pun',why:'Tanpa non-linearitas kemampuannya terbatas.'},{t:'Setara dengan satu model linear saja',why:'Tepat. Komposisi transformasi linear tetap linear, jadi tak ada gunanya menumpuk layer.'},{t:'Selalu overfitting',why:'Ini soal keterbatasan ekspresif, bukan overfitting.'},{t:'Tidak bisa dilatih',why:'Bisa dilatih, tapi hanya sekuat model linear.'}],correct:1},
+{m:'k13',d:'Mudah',type:'mcq',q:'Pasangan fungsi aktivasi dan rentang output yang BENAR adalah…',
+ opts:[{t:'Sigmoid → (−1,1)',why:'Sigmoid menghasilkan (0,1), bukan (−1,1).'},{t:'Sigmoid → (0,1); Tanh → (−1,1); ReLU → [0,∞)',why:'Tepat. Inilah rentang ketiga aktivasi yang umum.'},{t:'ReLU → (−1,1)',why:'ReLU = max(0,z), rentangnya [0,∞).'},{t:'Tanh → (0,1)',why:'Tanh berpusat di nol dengan rentang (−1,1).'}],correct:1},
+{m:'k13',d:'Sedang',type:'mcq',q:'Pada gradient descent, jika ∂L/∂w = −0.094 (negatif), update w ← w − η·(∂L/∂w) membuat w…',
+ opts:[{t:'Turun',why:'−η·(negatif) = positif, jadi w justru NAIK.'},{t:'Naik, menuju loss yang lebih kecil',why:'Tepat. Gradien negatif berarti loss menurun saat w naik; update menaikkan w.'},{t:'Tidak berubah',why:'Gradien ≠ 0 berarti w pasti berubah.'},{t:'Menjadi nol',why:'Update menggeser w sedikit, bukan menolkannya.'}],correct:1},
+{m:'k13',d:'Sedang',type:'mcq',q:'Jika learning rate η dibuat terlalu besar, yang terjadi adalah…',
+ opts:[{t:'Konvergensi makin cepat dan pasti',why:'Tidak; langkah terlalu besar bisa melompati minimum.'},{t:'Bobot bisa memantul melewati minimum atau divergen',why:'Tepat. η besar membuat langkah update berlebihan sehingga loss tak stabil/naik.'},{t:'Loss pasti nol',why:'Justru bisa gagal konvergen.'},{t:'Tidak berpengaruh',why:'η sangat memengaruhi kestabilan & kecepatan training.'}],correct:1},
+{m:'k13',d:'Mudah',type:'mcq',q:'Urutan sejarah neural network yang BENAR adalah…',
+ opts:[{t:'Backprop (1986) → Perceptron (1958) → McCulloch-Pitts (1943)',why:'Urutan terbalik secara kronologis.'},{t:'McCulloch-Pitts (1943) → Perceptron Rosenblatt (1958) → kritik Minsky-Papert/XOR (1969) → Backprop (1986)',why:'Tepat. Inilah alur perkembangan dari neuron logis sampai backpropagation.'},{t:'Perceptron menyelesaikan XOR sejak awal',why:'Justru perceptron tunggal GAGAL pada XOR — itu kritik Minsky-Papert.'},{t:'Backprop ditemukan sebelum perceptron',why:'Backprop dipopulerkan jauh setelah perceptron.'}],correct:1},
+{m:'k13',d:'Sedang',type:'mcq',q:'Backpropagation pada dasarnya adalah penerapan…',
+ opts:[{t:'Bayes Rule',why:'Itu probabilistik; backprop soal turunan.'},{t:'Aturan rantai (chain rule) untuk menghitung gradien tiap parameter',why:'Tepat. Error ditelusuri mundur lewat aturan rantai untuk tahu kontribusi tiap bobot ke loss.'},{t:'Entropy dan information gain',why:'Itu untuk decision tree.'},{t:'Marginalisasi',why:'Itu inferensi probabilistik, bukan backprop.'}],correct:1},
+{m:'k13',d:'Mudah',type:'mcq',q:'Fungsi softmax pada layer output umumnya dipakai untuk…',
+ opts:[{t:'Regresi nilai kontinu',why:'Untuk regresi biasanya output linear, bukan softmax.'},{t:'Klasifikasi multi-kelas (mengubah skor jadi distribusi probabilitas yang berjumlah 1)',why:'Tepat. Softmax menormalkan beberapa skor menjadi probabilitas antar kelas.'},{t:'Menghapus bias',why:'Tidak berkaitan dengan bias.'},{t:'Mempercepat training tanpa efek lain',why:'Fungsinya menghasilkan distribusi probabilitas, bukan sekadar kecepatan.'}],correct:1}
+/*__MORE__*/];
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const pagesEl=$('#pages');
+const META={
+ k09:{name:'Naïve Bayes',code:'K09',eb:'coral',icon:'🎲',desc:'Klasifikasi probabilistik: Bayes Rule, likelihood, zero-frequency & Laplace smoothing.'},
+ k11:{name:'Bayesian Network',code:'K11',eb:'',icon:'🕸️',desc:'DAG, CPT, faktorisasi joint, inferensi diagnostik/causal/explaining away.'},
+ k12:{name:'Learning from Observation',code:'K12',eb:'teal',icon:'🌳',desc:'Decision tree & ID3: entropy, information gain, pohon ke aturan.'},
+ k13:{name:'Neural Network',code:'K13',eb:'rose',icon:'🧠',desc:'Neuron, aktivasi, forward propagation, loss, gradient descent, backprop.'}
+};
+const LETTERS=['A','B','C','D','E'];
+$('#totalSoal').textContent=DATA.length;
+
+function show(page){
+  $$('.nav-item').forEach(n=>n.classList.toggle('active',n.dataset.page===page));
+  window.scrollTo(0,0);closeSidebar();
+  if(page==='home')renderHome();
+  else if(page==='exam')renderExam();
+  else if(page==='rumus')renderRumus();
+  else renderModule(page);
+}
+$$('.nav-item').forEach(n=>n.addEventListener('click',()=>show(n.dataset.page)));
+function closeSidebar(){$('#sidebar').classList.remove('open');$('#scrim').classList.remove('show')}
+$('#mtoggle').addEventListener('click',()=>{$('#sidebar').classList.toggle('open');$('#scrim').classList.toggle('show')});
+$('#scrim').addEventListener('click',closeSidebar);
+
+/* ---- render a single question into a container element ---- */
+function qCard(q,idx,onAnswer){
+  const el=document.createElement('div');el.className='card qcard';
+  const dcls=q.d==='Mudah'?'b-mudah':q.d==='Sedang'?'b-sedang':'b-sulit';
+  const tlabel=q.type==='mcq'?'Pilihan Ganda':'Hitungan';
+  el.innerHTML=`<div class="qhead">
+     <span class="badge b-num">#${idx}</span>
+     <span class="badge b-mod">${META[q.m].code} · ${META[q.m].name}</span>
+     <span class="badge ${dcls}">${q.d}</span>
+     <span class="badge b-type">${tlabel}</span></div>
+     <div class="qbody">${q.q}</div>`;
+  if(q.given)el.insertAdjacentHTML('beforeend',`<div class="given"><b>Diketahui:</b> ${q.given}</div>`);
+  if(q.type==='mcq'){
+    const wrap=document.createElement('div');
+    wrap.innerHTML=q.opts.map((o,i)=>`<button class="quiz-opt" data-i="${i}"><span class="mk">${LETTERS[i]}</span>${o.t}</button>`).join('')+`<div class="explain"></div>`;
+    el.appendChild(wrap);
+    let answered=false;const exp=$('.explain',wrap);
+    $$('.quiz-opt',wrap).forEach(b=>b.addEventListener('click',()=>{
+      if(answered)return;answered=true;const i=+b.dataset.i,ok=i===q.correct;
+      b.classList.add(ok?'correct':'wrong');if(!ok)$$('.quiz-opt',wrap)[q.correct].classList.add('correct');
+      exp.className='explain show '+(ok?'ok':'no');
+      exp.innerHTML=(ok?'<b>✓ Benar.</b> ':'<b>✗ Kurang tepat.</b> ')+`<div class="opt-why">${q.opts[i].why}</div>`+(!ok?`<div class="opt-why" style="margin-top:8px"><b>Jawaban benar (${LETTERS[q.correct]}):</b> ${q.opts[q.correct].why}</div>`:'');
+      if(onAnswer)onAnswer(ok);
+    }));
+  }else{
+    const wrap=document.createElement('div');
+    wrap.innerHTML=`<div class="calc-in"><input type="text" placeholder="Jawabanmu (opsional)…"><button class="btn pri sm">Lihat pembahasan ↓</button></div><div class="sol"><div class="ansbox" style="background:var(--indigo-tint2);color:var(--indigo-deep);margin-bottom:14px">🎯 <b>Jawaban:</b> ${q.ans}</div>${q.sol}</div>`;
+    el.appendChild(wrap);
+    const sol=$('.sol',wrap),btn=$('.btn',wrap);
+    btn.addEventListener('click',()=>{sol.classList.toggle('show');btn.textContent=sol.classList.contains('show')?'Sembunyikan pembahasan ↑':'Lihat pembahasan ↓';});
+  }
+  return el;
+}
+
+/* ---- HOME ---- */
+function renderHome(){
+  const counts={};Object.keys(META).forEach(k=>counts[k]=DATA.filter(q=>q.m===k).length);
+  pagesEl.innerHTML=`<div class="page active"><div class="wrap">
+    <span class="eyebrow">Persiapan UAS · ${DATA.length} soal</span>
+    <h1 class="title">Bank Soal PKB</h1>
+    <p class="lede">Latihan soal Pengantar Kecerdasan Buatan dengan pembahasan langkah-demi-langkah dan rumus lengkap. Pilihan ganda dengan alasan tiap opsi, dan soal hitungan dengan penyelesaian penuh. Kerjakan dulu, baru buka pembahasan.</p>
+    <div class="mods">${Object.entries(META).map(([k,m])=>`
+      <div class="mod" data-go="${k}">
+        <div class="mtop"><div class="mk" style="background:var(--${m.eb||'indigo'}-tint)">${m.icon}</div><span class="cnt">${counts[k]} soal</span></div>
+        <h3>${m.name}</h3><p>${m.desc}</p>
+      </div>`).join('')}</div>
+    <div class="card" style="margin-top:18px;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+      <div style="flex:1;min-width:220px"><h3 style="font-size:1.1rem;margin-bottom:6px">Siap diuji?</h3><p style="color:var(--ink-soft);font-size:.92rem">Mode Ujian Campuran mengambil soal pilihan ganda acak dari semua modul dan menghitung skormu. Atau buka Rumus Lengkap untuk mengulang semua formula sebelum mengerjakan.</p></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" data-go="exam">Mulai Ujian →</button><button class="btn ghost" data-go="rumus">Rumus Lengkap</button></div>
+    </div>
+  </div></div>`;
+  $$('[data-go]').forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+}
+
+/* ---- MODULE PAGE ---- */
+let curFilter='Semua';
+function renderModule(page){
+  const m=META[page];curFilter='Semua';
+  pagesEl.innerHTML=`<div class="page active"><div class="wrap">
+    <span class="eyebrow ${m.eb}">${m.code} · ${DATA.filter(q=>q.m===page).length} soal</span>
+    <h1 class="title">${m.name}</h1>
+    <p class="lede">${m.desc}</p>
+    <div class="filterbar" id="fbar">
+      ${['Semua','Mudah','Sedang','Sulit'].map(f=>`<button class="chip ${f==='Semua'?'on':''}" data-f="${f}">${f}</button>`).join('')}
+    </div>
+    <div id="qlist"></div>
+  </div></div>`;
+  function paint(){
+    const list=$('#qlist');list.innerHTML='';
+    DATA.filter(q=>q.m===page&&(curFilter==='Semua'||q.d===curFilter)).forEach((q,i)=>list.appendChild(qCard(q,i+1)));
+    if(!list.children.length)list.innerHTML='<div class="card">Tidak ada soal pada filter ini.</div>';
+  }
+  $$('#fbar .chip').forEach(c=>c.addEventListener('click',()=>{curFilter=c.dataset.f;$$('#fbar .chip').forEach(x=>x.classList.toggle('on',x===c));paint();}));
+  paint();
+}
+
+/* ---- EXAM ---- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function renderExam(){
+  const pool=shuffle(DATA.filter(q=>q.type==='mcq')).slice(0,15);
+  let correct=0,answered=0;
+  pagesEl.innerHTML=`<div class="page active"><div class="wrap">
+    <span class="eyebrow amber">Ujian Campuran · ${pool.length} soal</span>
+    <h1 class="title">Mode Ujian</h1>
+    <p class="lede">Soal pilihan ganda acak dari keempat modul. Tiap jawaban langsung diberi pembahasan kenapa benar/salah.</p>
+    <div class="exam-bar"><div><b id="sc">0 / 0</b> <span style="color:var(--ink-faint);font-size:.85rem;margin-left:6px">benar</span></div><button class="btn ghost sm" id="reshuf">Acak ulang ↻</button></div>
+    <div id="qlist"></div>
+  </div></div>`;
+  const list=$('#qlist');
+  const upd=()=>$('#sc').textContent=`${correct} / ${answered}`;
+  pool.forEach((q,i)=>list.appendChild(qCard(q,i+1,ok=>{answered++;if(ok)correct++;upd();})));
+  $('#reshuf').addEventListener('click',renderExam);
+}
+
+/* ---- RUMUS ---- */
+function renderRumus(){
+  pagesEl.innerHTML=`<div class="page active"><div class="wrap">
+    <span class="eyebrow">Referensi</span>
+    <h1 class="title">Rumus Lengkap PKB</h1>
+    <p class="lede">Semua formula inti dari keempat modul dalam satu halaman. Cocok untuk pengulangan cepat sebelum ujian.</p>
+
+    <div class="card" style="margin-top:18px"><div class="qhead"><span class="badge b-mod">K09 · Naïve Bayes</span></div>
+      <h3 style="font-size:1rem">Bayes Rule</h3>
+      <div class="fml">P(H|E) = <span class="frac"><span class="top">P(E|H) · P(H)</span><span class="bot">P(E)</span></span> &nbsp; <span style="color:var(--ink-faint)">posterior = (likelihood × prior) / evidence</span></div>
+      <h3 style="font-size:1rem;margin-top:12px">Klasifikasi Naïve Bayes</h3>
+      <div class="fml">ŷ = argmax<sub>kelas</sub> P(kelas) · ∏<sub>i</sub> P(Xᵢ | kelas)</div>
+      <h3 style="font-size:1rem;margin-top:12px">Likelihood & Total probability</h3>
+      <div class="fml">P(Xᵢ|Y) = <span class="frac"><span class="top">count(Xᵢ,Y)</span><span class="bot">count(Y)</span></span> &nbsp;;&nbsp; P(E) = Σ<sub>h</sub> P(E|h)P(h)</div>
+      <h3 style="font-size:1rem;margin-top:12px">Laplace (additive) smoothing</h3>
+      <div class="fml">P(Xᵢ|Y) = <span class="frac"><span class="top">count(Xᵢ,Y) + α</span><span class="bot">count(Y) + α·k</span></span> &nbsp; <span style="color:var(--ink-faint)">k = jumlah nilai fitur, α biasanya 1</span></div>
+    </div>
+
+    <div class="card" style="margin-top:16px"><div class="qhead"><span class="badge b-mod">K11 · Bayesian Network</span></div>
+      <h3 style="font-size:1rem">Faktorisasi joint (chain rule BN)</h3>
+      <div class="fml">P(X₁,…,Xₙ) = ∏<sub>i</sub> P(Xᵢ | Parents(Xᵢ))</div>
+      <h3 style="font-size:1rem;margin-top:12px">Inferensi diagnostik (Bayes)</h3>
+      <div class="fml">P(sebab | efek) = <span class="frac"><span class="top">P(efek|sebab)·P(sebab)</span><span class="bot">P(efek)</span></span></div>
+      <h3 style="font-size:1rem;margin-top:12px">Marginalisasi variabel tersembunyi H</h3>
+      <div class="fml">P(A|B) = Σ<sub>h</sub> P(A|B,h)·P(h|B)</div>
+      <div class="note idea"><span class="ic">🔑</span><div><b>Tiga struktur:</b> Chain A→B→C & Fork A←B→C → A,C bebas <b>bila B diketahui</b>. Collider A→B←C → A,C bebas, tapi <b>dependen bila B diketahui</b> (explaining away).</div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px"><div class="qhead"><span class="badge b-mod">K12 · Learning from Observation</span></div>
+      <h3 style="font-size:1rem">Entropy (2 kelas)</h3>
+      <div class="fml">Entropy(S) = − p log₂ p − q log₂ q &nbsp; <span style="color:var(--ink-faint)">maks 1 bit (50:50), min 0 (murni)</span></div>
+      <h3 style="font-size:1rem;margin-top:12px">Entropy umum (banyak kelas)</h3>
+      <div class="fml">Entropy(S) = − Σ<sub>i</sub> pᵢ log₂ pᵢ</div>
+      <h3 style="font-size:1rem;margin-top:12px">Information Gain (kriteria ID3)</h3>
+      <div class="fml">Gain(S,A) = Entropy(S) − Σ<sub>v∈A</sub> <span class="frac"><span class="top">|Sᵥ|</span><span class="bot">|S|</span></span> · Entropy(Sᵥ)</div>
+      <div class="note idea"><span class="ic">🔑</span><div>ID3 memilih atribut dengan <b>gain tertinggi</b> sebagai simpul. Node dengan entropy 0 (murni) menjadi daun.</div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px"><div class="qhead"><span class="badge b-mod">K13 · Neural Network</span></div>
+      <h3 style="font-size:1rem">Neuron (pra-aktivasi & output)</h3>
+      <div class="fml">z = Σ<sub>i</sub> aᵢwᵢ + b &nbsp;;&nbsp; output = σ(z)</div>
+      <h3 style="font-size:1rem;margin-top:12px">Fungsi aktivasi</h3>
+      <div class="fml">sigmoid σ(z)= <span class="frac"><span class="top">1</span><span class="bot">1+e⁻ᶻ</span></span> → (0,1) &nbsp;|&nbsp; tanh(z) → (−1,1) &nbsp;|&nbsp; ReLU = max(0,z)</div>
+      <h3 style="font-size:1rem;margin-top:12px">Loss</h3>
+      <div class="fml">MSE: L = ½(ŷ−y)² &nbsp;|&nbsp; Cross-entropy: L = −[y log ŷ + (1−y) log(1−ŷ)]</div>
+      <h3 style="font-size:1rem;margin-top:12px">Backpropagation (aturan rantai)</h3>
+      <div class="fml">∂L/∂w = <span class="frac"><span class="top">∂L</span><span class="bot">∂ŷ</span></span> · <span class="frac"><span class="top">∂ŷ</span><span class="bot">∂z</span></span> · <span class="frac"><span class="top">∂z</span><span class="bot">∂w</span></span> = (ŷ−y)·ŷ(1−ŷ)·x</div>
+      <h3 style="font-size:1rem;margin-top:12px">Gradient descent (update)</h3>
+      <div class="fml">w ← w − η · <span class="frac"><span class="top">∂L</span><span class="bot">∂w</span></span> &nbsp; <span style="color:var(--ink-faint)">η = learning rate</span></div>
+      <div class="note pit"><span class="ic">⚠️</span><div>Turunan sigmoid: σ′(z) = σ(z)·(1−σ(z)). η terlalu besar → divergen; terlalu kecil → lambat.</div></div>
+    </div>
+  </div></div>`;
+}
+
+renderHome();
+</script>
+</body>
+</html>
